@@ -1,4 +1,4 @@
-# GarmentPro - Professional Inventory Management System
+# Garment Inventory System- Professional Inventory Management System
 
 A comprehensive Web-Based Garment/Inventory Management System built with **Django** and **MongoDB** to track garments, manage sales, handle purchases, and generate detailed business analytics.
 
