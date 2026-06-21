@@ -1,0 +1,56 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar"><h4>Stock Alerts</h4></div>
+<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;">
+    <div style="padding:16px 24px;background:#fee2e2;color:#dc2626;font-weight:700;">Critical Stock (Less than 5)</div>
+    <table class="table mb-0">
+        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for g in low_stock %}
+            <tr>
+                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
+                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
+                <td><span class="stock-low">{{ g.quantity }} left</span></td>
+                <td><a href="/purchases/add/" class="btn btn-sm btn-primary-custom">Restock</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="text-align:center;padding:20px;color:#16a34a;">No critical items</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;">
+    <div style="padding:16px 24px;background:#fef9c3;color:#ca8a04;font-weight:700;">Warning Stock (5 to 20)</div>
+    <table class="table mb-0">
+        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th></tr></thead>
+        <tbody>
+            {% for g in medium_stock %}
+            <tr>
+                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
+                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
+                <td><span style="background:#fef9c3;color:#ca8a04;padding:4px 10px;border-radius:20px;font-size:0.78rem;font-weight:600;">{{ g.quantity }} left</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;padding:20px;color:#16a34a;">No warning items</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+    <div style="padding:16px 24px;background:#dcfce7;color:#16a34a;font-weight:700;">Healthy Stock (20 and above)</div>
+    <table class="table mb-0">
+        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th></tr></thead>
+        <tbody>
+            {% for g in good_stock %}
+            <tr>
+                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
+                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
+                <td><span class="stock-ok">{{ g.quantity }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;padding:20px;color:#94a3b8;">No items</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

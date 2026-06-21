@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Garment Inventory System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; }
+        
+        .navbar { background: rgba(255,255,255,0.95) !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-brand { font-weight: 700; color: #667eea !important; font-size: 1.3rem; }
+        
+        .page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; margin-top: -56px; padding-top: 100px; }
+        .page-title { font-size: 2.5rem; font-weight: 800; }
+        
+        .sidebar { background: white; border-radius: 12px; padding: 20px; margin-top: 20px; }
+        .sidebar-title { font-weight: 700; color: #1e293b; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        
+        .category-link {
+            display: block;
+            padding: 10px 15px;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 5px;
+        }
+        
+        .category-link:hover { background: #f1f5f9; color: #667eea; }
+        .category-link.active { background: #667eea; color: white; }
+        
+        .product-grid { margin-top: 20px; }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+        
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .product-info { padding: 15px; }
+        .product-name { font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+        .product-category { font-size: 0.85rem; color: #667eea; margin-bottom: 8px; }
+        .product-color { font-size: 0.8rem; color: #64748b; margin-bottom: 8px; }
+        .product-price { font-size: 1.3rem; font-weight: 700; color: #667eea; margin-bottom: 10px; }
+        
+        .product-stock {
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .stock-in { background: #d1fae5; color: #065f46; }
+        .stock-out { background: #fee2e2; color: #7f1d1d; }
+        
+        .product-button { width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: block; text-align: center; transition: all 0.3s ease; }
+        .product-button:hover { background: #764ba2; color: white; }
+        .product-button:disabled { background: #cbd5e1; cursor: not-allowed; }
+        
+        .no-products { text-align: center; padding: 40px 20px; color: #64748b; }
+        .no-products-icon { font-size: 3rem; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'customer_home' %}">
+                <i class="bi bi-shop"></i> Garment Inventory
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'customer_products' %}">Shop</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_dashboard' %}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/logout/">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_login' %}">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_register' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">{{ page_title }}</h1>
+            <p style="margin-top: 10px; opacity: 0.9;">Browse and discover our amazing collection</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 30px; margin-bottom: 50px;">
+        <div class="row">
+            <!-- Sidebar with Categories -->
+            <div class="col-lg-3">
+                <div class="sidebar">
+                    <div class="sidebar-title"><i class="bi bi-filter"></i> Categories</div>
+                    <a href="{% url 'customer_products' %}" class="category-link {% if not selected_category %}active{% endif %}">
+                        All Products
+                    </a>
+                    {% for category in categories %}
+                        <a href="?category={{ category.id }}" class="category-link {% if selected_category.id == category.id %}active{% endif %}">
+                            {{ category.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                {% if garments %}
+                    <div class="row product-grid">
+                        {% for garment in garments %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    {% if garment.image %}
+                                        <img src="{{ garment.image.url }}" alt="{{ garment.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                    {% else %}
+                                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem;">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">{{ garment.name }}</div>
+                                    <div class="product-category">{{ garment.category.name }}</div>
+                                    <div class="product-color">
+                                        <i class="bi bi-palette"></i> {{ garment.color }} | {{ garment.size }}
+                                    </div>
+                                    <div>
+                                        {% if garment.quantity > 0 %}
+                                            <span class="product-stock stock-in">
+                                                <i class="bi bi-check-circle"></i> In Stock ({{ garment.quantity }})
+                                            </span>
+                                        {% else %}
+                                            <span class="product-stock stock-out">
+                                                <i class="bi bi-x-circle"></i> Out of Stock
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="product-price">Rs {{ garment.price }}</div>
+                                    {% if garment.quantity > 0 %}
+                                        <a href="{% url 'product_detail' garment.pk %}" class="product-button">
+                                            <i class="bi bi-eye"></i> View Details
+                                        </a>
+                                    {% else %}
+                                        <button class="product-button" disabled>Out of Stock</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="no-products">
+                        <div class="no-products-icon"><i class="bi bi-inbox"></i></div>
+                        <h3>No products found</h3>
+                        <p>Sorry, no products are available in this category at the moment.</p>
+                        <a href="{% url 'customer_products' %}" class="btn btn-primary" style="margin-top: 20px; background: #667eea; border: none;">
+                            View All Products
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #0f172a; color: white; padding: 30px 20px; text-align: center; margin-top: 50px;">
+        <div class="container">
+            <p>&copy; 2026 Garment Inventory System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

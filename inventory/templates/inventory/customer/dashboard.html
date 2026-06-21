@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Garment Inventory System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; }
+        
+        .navbar { background: rgba(255,255,255,0.95) !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-brand { font-weight: 700; color: #667eea !important; font-size: 1.3rem; }
+        
+        .page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; margin-top: -56px; padding-top: 100px; }
+        .page-title { font-size: 2rem; font-weight: 800; }
+        .welcome-text { opacity: 0.9; margin-top: 10px; }
+        
+        .dashboard-container { padding: 40px 20px; }
+        
+        .sidebar { background: white; border-radius: 12px; padding: 20px; height: fit-content; position: sticky; top: 80px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .sidebar-item { padding: 12px 15px; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; color: #64748b; text-decoration: none; display: block; margin-bottom: 5px; }
+        .sidebar-item:hover { background: #f1f5f9; color: #667eea; }
+        .sidebar-item.active { background: #667eea; color: white; }
+        
+        .main-content { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 40px; }
+        
+        .section-title { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #f1f5f9; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        
+        .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; text-align: center; }
+        .stat-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .stat-value { font-size: 2rem; font-weight: 800; }
+        .stat-label { opacity: 0.9; margin-top: 8px; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        
+        .product-card { background: white; border: 2px solid #f1f5f9; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; }
+        .product-card:hover { transform: translateY(-8px); border-color: #667eea; box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15); }
+        
+        .product-image { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 160px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
+        .product-info { padding: 12px; }
+        .product-name { font-weight: 700; color: #1e293b; font-size: 0.9rem; line-height: 1.3; margin-bottom: 8px; }
+        .product-price { color: #667eea; font-weight: 700; font-size: 0.85rem; }
+        
+        .empty-state { text-align: center; padding: 60px 20px; color: #64748b; }
+        .empty-icon { font-size: 4rem; color: #cbd5e1; margin-bottom: 20px; }
+        .empty-title { font-size: 1.3rem; color: #1e293b; margin-bottom: 10px; }
+        
+        .action-button { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s ease; }
+        .action-button:hover { background: #764ba2; color: white; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'customer_home' %}">
+                <i class="bi bi-shop"></i> Garment Inventory
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'customer_products' %}">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'customer_dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/logout/">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container-fluid">
+            <h1 class="page-title">Welcome, {{ user.username }}! <i class="bi bi-hand-thumbs-up"></i></h1>
+            <p class="welcome-text">Here's your personal dashboard to manage your account and view featured products</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar">
+                    <div style="font-weight: 700; color: #1e293b; margin-bottom: 20px; font-size: 1.1rem;">
+                        <i class="bi bi-person-circle"></i> My Account
+                    </div>
+                    <a href="#" class="sidebar-item active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a href="#" class="sidebar-item"><i class="bi bi-bag"></i> My Orders</a>
+                    <a href="#" class="sidebar-item"><i class="bi bi-heart"></i> Wishlist</a>
+                    <a href="#" class="sidebar-item"><i class="bi bi-person"></i> Profile</a>
+                    <a href="#" class="sidebar-item"><i class="bi bi-gear"></i> Settings</a>
+                    <hr style="margin: 15px 0;">
+                    <a href="{% url 'customer_products' %}" class="sidebar-item" style="margin-bottom: 0;"><i class="bi bi-shop"></i> Continue Shopping</a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-bag"></i></div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-heart"></i></div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Wishlist Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-star"></i></div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                </div>
+
+                <!-- Featured Products Section -->
+                {% if featured_products %}
+                <div class="main-content">
+                    <h2 class="section-title">Featured Products for You</h2>
+                    <div class="product-grid">
+                        {% for product in featured_products %}
+                        <a href="{% url 'product_detail' product.pk %}" class="product-card">
+                            <div class="product-image"><i class="bi bi-image"></i></div>
+                            <div class="product-info">
+                                <div class="product-name">{{ product.name }}</div>
+                                <div class="product-price">Rs {{ product.price }}</div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Quick Actions -->
+                <div class="main-content">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="{% url 'customer_products' %}" class="action-button">
+                            <i class="bi bi-shop"></i> Browse Products
+                        </a>
+                        <button class="action-button" onclick="alert('My Orders coming soon!')">
+                            <i class="bi bi-bag"></i> View Orders
+                        </button>
+                        <button class="action-button" onclick="alert('Wishlist coming soon!')">
+                            <i class="bi bi-heart"></i> My Wishlist
+                        </button>
+                        <a href="/admin/logout/" class="action-button" style="background: #dc2626;">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #0f172a; color: white; padding: 30px 20px; text-align: center; margin-top: 50px;">
+        <div class="container">
+            <p>&copy; 2026 Garment Inventory System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

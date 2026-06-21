@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login - Garment Inventory System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .login-container { width: 100%; max-width: 450px; }
+        .login-card { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        
+        .login-header { text-align: center; margin-bottom: 30px; }
+        .login-icon { font-size: 3rem; color: #667eea; margin-bottom: 15px; }
+        .login-title { font-size: 1.8rem; font-weight: 800; color: #1e293b; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-label { font-weight: 600; color: #1e293b; margin-bottom: 8px; }
+        .form-control { border: 2px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; font-size: 0.95rem; transition: all 0.3s ease; }
+        .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        
+        .login-button { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; margin-top: 20px; }
+        .login-button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); color: white; }
+        
+        .divider { text-align: center; margin: 30px 0; color: #94a3b8; }
+        .divider::before { content: ""; display: inline-block; width: 40%; height: 1px; background: #e2e8f0; margin-right: 10px; vertical-align: middle; }
+        .divider::after { content: ""; display: inline-block; width: 40%; height: 1px; background: #e2e8f0; margin-left: 10px; vertical-align: middle; }
+        
+        .login-footer { text-align: center; margin-top: 30px; }
+        .login-footer p { color: #64748b; margin-bottom: 10px; }
+        .login-footer a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .login-footer a:hover { text-decoration: underline; }
+        
+        .alert { border-radius: 8px; border: none; margin-bottom: 20px; }
+        .alert-danger { background: #fee2e2; color: #7f1d1d; }
+        
+        .back-home { position: absolute; top: 20px; left: 20px; }
+        .back-home a { color: white; text-decoration: none; display: flex; align-items: center; gap: 5px; font-weight: 600; }
+        .back-home a:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="back-home">
+        <a href="{% url 'customer_home' %}"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon"><i class="bi bi-person-circle"></i></div>
+                <h1 class="login-title">Customer Login</h1>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label">Username or Email</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account?</p>
+                <a href="{% url 'customer_register' %}">
+                    <i class="bi bi-person-plus"></i> Create one now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar">
+    <div>
+        <h4>GarmentPro HQ</h4>
+        <span style="font-size:0.95rem;color:#475569;">Executive dashboard for inventory performance</span>
+    </div>
+    <a href="/reports/" class="btn btn-primary-custom">Open Analytics</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:#ede9fe;color:#7c3aed;"><i class="bi bi-box-seam"></i></div>
+            <h3>{{ total_garments }}</h3>
+            <p>Total Garments</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:#dcfce7;color:#16a34a;"><i class="bi bi-cart-check"></i></div>
+            <h3>{{ total_sales }}</h3>
+            <p>Total Sales</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:#fef9c3;color:#ca8a04;"><i class="bi bi-bag-plus"></i></div>
+            <h3>{{ total_purchases }}</h3>
+            <p>Total Purchases</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon-box" style="background:#fee2e2;color:#dc2626;"><i class="bi bi-exclamation-triangle"></i></div>
+            <h3>{{ low_stock|length }}</h3>
+            <p>Low Stock Alerts</p>
+        </div>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
+            <p style="color:rgba(255,255,255,0.8);margin-bottom:8px;">Total Sales Revenue</p>
+            <h3 style="color:white;">Rs {{ total_sales_amount }}</h3>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card" style="background:linear-gradient(135deg,#16a34a,#22c55e);color:white;">
+            <p style="color:rgba(255,255,255,0.8);margin-bottom:8px;">Inventory Value</p>
+            <h3 style="color:white;">Rs {{ inventory_value }}</h3>
+        </div>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="table-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                Recent Sales
+                <a href="/sales/" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <table class="table mb-0">
+                <thead><tr><th>Garment</th><th>Qty</th><th>Amount</th><th>Date</th></tr></thead>
+                <tbody>
+                    {% for sale in recent_sales %}
+                    <tr>
+                        <td>{{ sale.garment.name }}</td>
+                        <td>{{ sale.quantity_sold }}</td>
+                        <td>Rs {{ sale.total_amount }}</td>
+                        <td>{{ sale.sale_date|date:"d M" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">No sales yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                Recent Purchases
+                <a href="/purchases/" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <table class="table mb-0">
+                <thead><tr><th>Garment</th><th>Qty</th><th>Amount</th><th>Date</th></tr></thead>
+                <tbody>
+                    {% for purchase in recent_purchases %}
+                    <tr>
+                        <td>{{ purchase.garment.name }}</td>
+                        <td>{{ purchase.quantity_bought }}</td>
+                        <td>Rs {{ purchase.total_amount }}</td>
+                        <td>{{ purchase.purchase_date|date:"d M" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" style="text-align:center;padding:20px;color:#94a3b8;">No purchases yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="row g-3 mt-4">
+    <div class="col-12">
+        <div class="table-card">
+            <div class="card-header">Top Selling Garments</div>
+            <table class="table mb-0">
+                <thead><tr><th class="rth">Rank</th><th class="rth">Garment</th><th class="rth">Qty Sold</th></tr></thead>
+                <tbody>
+                    {% for item in top_selling %}
+                    <tr>
+                        <td class="rtd">{{ forloop.counter }}</td>
+                        <td class="rtd"><strong>{{ item.garment__name }}</strong></td>
+                        <td class="rtd">{{ item.total_sold }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No top selling data yet</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endblock %}

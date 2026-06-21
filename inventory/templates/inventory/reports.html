@@ -1,0 +1,167 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<style>
+.rc{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.rt{font-weight:700;font-size:0.95rem;color:#1e293b;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #f1f5f9;}
+.nb{border-radius:12px;padding:20px;text-align:center;margin-bottom:16px;}
+.nb .nv{font-size:1.7rem;font-weight:800;display:block;margin-bottom:4px;}
+.nb .nl{font-size:0.78rem;font-weight:500;display:block;}
+.b1{background:#eff6ff;color:#1d4ed8;}.b2{background:#fff7ed;color:#c2410c;}
+.b3{background:#f0fdf4;color:#15803d;}.b4{background:#fef2f2;color:#dc2626;}.b5{background:#f5f3ff;color:#6d28d9;}
+.rth{background:#f8fafc;font-size:0.73rem;font-weight:700;text-transform:uppercase;color:#64748b;padding:10px 14px;border-bottom:1px solid #e2e8f0;}
+.rtd{padding:11px 14px;font-size:0.86rem;color:#334155;border-color:#f1f5f9;}
+.ton{background:#667eea;color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:0.82rem;cursor:pointer;margin-right:6px;}
+.tof{background:#f1f5f9;color:#64748b;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:0.82rem;cursor:pointer;margin-right:6px;}
+.ag{color:#16a34a;font-weight:700;}.ar{color:#dc2626;font-weight:700;}
+</style>
+<div class="topbar">
+    <h4>Reports and Analytics</h4>
+    <span style="font-size:0.85rem;color:#64748b;">Business overview</span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><div class="nb b1"><span class="nv">{{ total_sales_amount }}</span><span class="nl">Sales Revenue (Rs)</span></div></div>
+    <div class="col-6 col-md-3"><div class="nb b2"><span class="nv">{{ total_purchase_amount }}</span><span class="nl">Purchase Cost (Rs)</span></div></div>
+    <div class="col-6 col-md-3">
+        {% if profit >= 0 %}<div class="nb b3"><span class="nv">{{ profit }}</span><span class="nl">Net Profit (Rs)</span></div>
+        {% else %}<div class="nb b4"><span class="nv">{{ profit }}</span><span class="nl">Net Loss (Rs)</span></div>{% endif %}
+    </div>
+    <div class="col-6 col-md-3"><div class="nb b5"><span class="nv">{{ total_garments }}</span><span class="nl">Total Garments</span></div></div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-6"><div class="nb b3"><span class="nv">{{ low_stock_count }}</span><span class="nl">Low Stock Items</span></div></div>
+    <div class="col-md-6"><div class="nb b5"><span class="nv">{{ sales|length }}</span><span class="nl">Recorded Sales</span></div></div>
+</div>
+<div class="rc"><div class="rt">Revenue vs Cost vs Profit</div><canvas id="myBar" height="100"></canvas></div>
+<div class="row g-3 mb-3">
+    <div class="col-md-6"><div class="rc"><div class="rt">Revenue Split</div><canvas id="myDonut" height="250"></canvas></div></div>
+    <div class="col-md-6"><div class="rc"><div class="rt">Sales Trend</div><canvas id="myLine" height="250"></canvas></div></div>
+</div>
+<div class="rc">
+    <div style="margin-bottom:14px;">
+        <button class="ton" id="b1" onclick="sw(1)">Sales History</button>
+        <button class="tof" id="b2" onclick="sw(2)">Purchase History</button>
+    </div>
+    <div id="t1">
+        <table class="table mb-0">
+            <thead><tr><th class="rth">No</th><th class="rth">Garment</th><th class="rth">Qty</th><th class="rth">Price</th><th class="rth">Total</th><th class="rth">Customer</th><th class="rth">Date</th></tr></thead>
+            <tbody>
+                {% for item in sales %}
+                <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment.name }}</strong></td><td class="rtd">{{ item.quantity_sold }}</td><td class="rtd">Rs {{ item.sale_price }}</td><td class="rtd ag">Rs {{ item.total_amount }}</td><td class="rtd">{{ item.customer_name|default:"N/A" }}</td><td class="rtd">{{ item.sale_date|date:"d M Y" }}</td></tr>
+                {% empty %}<tr><td colspan="7" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No sales yet</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div id="t2" style="display:none;">
+        <table class="table mb-0">
+            <thead><tr><th class="rth">No</th><th class="rth">Garment</th><th class="rth">Qty</th><th class="rth">Price</th><th class="rth">Total</th><th class="rth">Supplier</th><th class="rth">Date</th></tr></thead>
+            <tbody>
+                {% for item in purchases %}
+                <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment.name }}</strong></td><td class="rtd">{{ item.quantity_bought }}</td><td class="rtd">Rs {{ item.purchase_price }}</td><td class="rtd ar">Rs {{ item.total_amount }}</td><td class="rtd">{{ item.supplier_name|default:"N/A" }}</td><td class="rtd">{{ item.purchase_date|date:"d M Y" }}</td></tr>
+                {% empty %}<tr><td colspan="7" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No purchases yet</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="table-card">
+            <div class="card-header">Best Selling Products</div>
+            <table class="table mb-0">
+                <thead><tr><th class="rth">Rank</th><th class="rth">Garment</th><th class="rth">Qty Sold</th></tr></thead>
+                <tbody>
+                    {% for item in top_selling %}
+                    <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment__name }}</strong></td><td class="rtd">{{ item.total_sold }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No top selling data yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card">
+            <div class="card-header">Recent Low Stock</div>
+            <div class="p-4">
+                <p class="mb-2 text-muted">This report shows current low-stock garments.</p>
+                <p class="mb-0"><strong>{{ low_stock_count }}</strong> garments below reorder threshold.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function sw(n) {
+    document.getElementById('t1').style.display = n === 1 ? 'block' : 'none';
+    document.getElementById('t2').style.display = n === 2 ? 'block' : 'none';
+    document.getElementById('b1').className = n === 1 ? 'ton' : 'tof';
+    document.getElementById('b2').className = n === 2 ? 'ton' : 'tof';
+}
+
+var ts = parseFloat("{{ total_sales_amount }}") || 0;
+var tp = parseFloat("{{ total_purchase_amount }}") || 0;
+var pr = parseFloat("{{ profit }}") || 0;
+
+new Chart(document.getElementById('myBar').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['Sales', 'Cost', 'Profit'],
+        datasets: [{
+            data: [ts, tp, pr],
+            backgroundColor: ['#667eea', '#f97316', '#10b981'],
+            borderRadius: 8,
+            borderSkipped: false
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+    }
+});
+
+new Chart(document.getElementById('myDonut').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Revenue', 'Cost'],
+        datasets: [{
+            data: [ts, tp],
+            backgroundColor: ['#667eea', '#f97316'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+
+var ld = "{{ sales_dates }}";
+var lv = "{{ sales_amounts }}";
+var lbls = ld ? ld.split(",") : [];
+var vals = lv ? lv.split(",").map(function(x) { return parseFloat(x) || 0; }) : [];
+
+new Chart(document.getElementById('myLine').getContext('2d'), {
+    type: 'line',
+    data: {
+        labels: lbls,
+        datasets: [{
+            data: vals,
+            borderColor: '#667eea',
+            backgroundColor: 'rgba(102,126,234,0.08)',
+            borderWidth: 2,
+            pointRadius: 4,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+    }
+});
+</script>
+{% endblock %}

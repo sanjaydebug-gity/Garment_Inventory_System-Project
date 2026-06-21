@@ -1,0 +1,33 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar">
+    <h4>Purchases</h4>
+    <a href="/purchases/add/" class="btn btn-primary-custom">Add Purchase</a>
+</div>
+<div class="table-card">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>No</th><th>Garment</th><th>Qty Bought</th><th>Buy Price</th>
+                <th>Total</th><th>Supplier</th><th>Date</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for purchase in purchases %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><strong>{{ purchase.garment.name }}</strong></td>
+                <td>{{ purchase.quantity_bought }}</td>
+                <td>Rs {{ purchase.purchase_price }}</td>
+                <td style="color:#dc2626;font-weight:700;">Rs {{ purchase.total_amount }}</td>
+                <td>{{ purchase.supplier_name|default:"N/A" }}</td>
+                <td>{{ purchase.purchase_date|date:"d M Y" }}</td>
+                <td><a href="/purchases/delete/{{ purchase.pk }}/" class="btn btn-sm btn-outline-danger">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No purchases yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

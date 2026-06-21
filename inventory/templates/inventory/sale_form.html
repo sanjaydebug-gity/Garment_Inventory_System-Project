@@ -1,0 +1,41 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar"><h4>{{ title }}</h4></div>
+<div style="max-width:600px;margin:0 auto;background:white;border-radius:14px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
+    <h4 style="font-weight:700;color:#1e293b;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;">New Sale Entry</h4>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-bold">Garment</label>
+            {{ form.garment }}
+            {% if form.garment.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.garment.errors }}</p>{% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Quantity Sold</label>
+            {{ form.quantity_sold }}
+            {% if form.quantity_sold.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.quantity_sold.errors }}</p>{% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Sale Price (Rs)</label>
+            {{ form.sale_price }}
+            {% if form.sale_price.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.sale_price.errors }}</p>{% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Customer Name (Optional)</label>
+            {{ form.customer_name }}
+            {% if form.customer_name.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.customer_name.errors }}</p>{% endif %}
+        </div>
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary-custom">Save Sale</button>
+            <a href="/sales/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar"><h4>Delete Sale</h4></div>
+<div style="max-width:500px;margin:0 auto;background:white;border-radius:14px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.07);text-align:center;">
+    <h4 style="color:#dc2626;">Confirm Delete</h4>
+    <p style="color:#64748b;margin:16px 0;">Delete this sale record?</p>
+    <h5>{{ sale.garment.name }} x {{ sale.quantity_sold }}</h5>
+    <p style="color:#94a3b8;font-size:0.85rem;">Stock will be restored.</p>
+    <form method="POST">{% csrf_token %}
+        <button type="submit" class="btn btn-danger me-2">Yes Delete</button>
+        <a href="/sales/" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

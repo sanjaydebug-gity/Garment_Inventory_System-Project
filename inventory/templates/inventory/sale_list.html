@@ -1,0 +1,33 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="topbar">
+    <h4>Sales</h4>
+    <a href="/sales/add/" class="btn btn-primary-custom">Add Sale</a>
+</div>
+<div class="table-card">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>No</th><th>Garment</th><th>Qty Sold</th><th>Sale Price</th>
+                <th>Total</th><th>Customer</th><th>Date</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><strong>{{ sale.garment.name }}</strong></td>
+                <td>{{ sale.quantity_sold }}</td>
+                <td>Rs {{ sale.sale_price }}</td>
+                <td style="color:#16a34a;font-weight:700;">Rs {{ sale.total_amount }}</td>
+                <td>{{ sale.customer_name|default:"N/A" }}</td>
+                <td>{{ sale.sale_date|date:"d M Y" }}</td>
+                <td><a href="/sales/delete/{{ sale.pk }}/" class="btn btn-sm btn-outline-danger">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No sales yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
