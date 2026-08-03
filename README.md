@@ -1,3 +1,10 @@
+<img width="1897" height="972" alt="Screenshot 2026-08-03 210341" src="https://github.com/user-attachments/assets/d26a464e-d929-4457-b898-ae1d8419b2cf" />
+<img width="1900" height="972" alt="Screenshot 2026-08-03 210506" src="https://github.com/user-attachments/assets/9e41a485-e8c2-44ca-8173-63c88bd10b0a" />
+<img width="1898" height="976" alt="Screenshot 2026-08-03 210453" src="https://github.com/user-attachments/assets/3c7a6309-1b19-4c5e-a517-13a02294746b" />
+<img width="1919" height="974" alt="Screenshot 2026-08-03 210444" src="https://github.com/user-attachments/assets/07aa36fb-b731-4707-980d-3987ee8b6ed5" />
+<img width="1912" height="976" alt="Screenshot 2026-08-03 210435" src="https://github.com/user-attachments/assets/d83d4101-eb24-4273-9cd8-75b7746f7599" />
+<img width="1886" height="964" alt="Screenshot 2026-08-03 210421" src="https://github.com/user-attachments/assets/5ea7fbaf-1fe1-49cb-938d-e5824fc0b0be" />
+
 # Garment Inventory System- Professional Inventory Management System
 
 A comprehensive Web-Based Garment/Inventory Management System built with **Django** and **MongoDB** to track garments, manage sales, handle purchases, and generate detailed business analytics.
