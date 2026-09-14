@@ -58,7 +58,9 @@ class Garment(models.Model):
         ('XL', 'Extra Large'),
         ('XXL','Double XL'),
     ]
-    name        = models.CharField(max_length=200, unique=True)  # ← Unique constraint to prevent duplicates
+    owner       = models.ForeignKey(User, on_delete=models.CASCADE, related_name='garments',
+                                    null=True, blank=True)  # nullable during migration
+    name        = models.CharField(max_length=200)
     category    = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='garments')
     size        = models.CharField(max_length=5, choices=SIZE_CHOICES)
     color       = models.CharField(max_length=100)
@@ -79,6 +81,8 @@ class Garment(models.Model):
 
 
 class Sale(models.Model):
+    owner         = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sales',
+                                      null=True, blank=True)
     garment       = models.ForeignKey(Garment, on_delete=models.CASCADE, related_name='sales')
     quantity_sold = models.IntegerField(help_text="Number of units sold")
     sale_price    = models.DecimalField(max_digits=10, decimal_places=2, help_text="Price per unit in Rs")
@@ -97,6 +101,8 @@ class Sale(models.Model):
 
 
 class Purchase(models.Model):
+    owner           = models.ForeignKey(User, on_delete=models.CASCADE, related_name='purchases',
+                                        null=True, blank=True)
     garment         = models.ForeignKey(Garment, on_delete=models.CASCADE, related_name='purchases')
     quantity_bought = models.IntegerField(help_text="Number of units purchased")
     purchase_price  = models.DecimalField(max_digits=10, decimal_places=2, help_text="Price per unit in Rs")

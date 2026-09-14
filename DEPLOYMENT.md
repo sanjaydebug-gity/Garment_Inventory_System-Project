@@ -138,6 +138,34 @@ python manage.py collectstatic --noinput
    ```
 
 5. **Create Superuser**
+
+## Vercel Deployment
+
+Vercel can host this Django app using its Python builder and the WSGI entrypoint.
+
+### Required files
+- `vercel.json`
+- `.python-version`
+- `pyproject.toml`
+- `requirements.txt`
+- `.vercelignore`
+
+### Recommended production settings
+```bash
+SECRET_KEY='your-secret-key'
+DEBUG=False
+ALLOWED_HOSTS='your-app.vercel.app'
+MONGODB_URI='mongodb+srv://user:password@cluster.mongodb.net/'
+MONGODB_NAME='garment_db'
+```
+
+### Deploy
+```bash
+vercel login
+vercel --prod
+```
+
+If you use `DEBUG=False`, make sure `SECRET_KEY` and `ALLOWED_HOSTS` are correctly configured in the Vercel dashboard.
    ```bash
    heroku run python manage.py createsuperuser
    ```

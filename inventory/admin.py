@@ -4,9 +4,9 @@ from .models import Category, Garment, Sale, Purchase, ActivityLog
 
 
 # Customize admin site
-admin.site.site_header = "GarmentPro HQ Admin"
-admin.site.site_title = "GarmentPro Admin"
-admin.site.index_title = "Welcome to GarmentPro Inventory"
+admin.site.site_header = "Garment Storez HQ Admin"
+admin.site.site_title = "Garment Storez Admin"
+admin.site.index_title = "Welcome to Garment Storez Inventory"
 
 
 @admin.register(ActivityLog)

@@ -5,7 +5,7 @@
 <img width="1912" height="976" alt="Screenshot 2026-08-03 210435" src="https://github.com/user-attachments/assets/d83d4101-eb24-4273-9cd8-75b7746f7599" />
 <img width="1886" height="964" alt="Screenshot 2026-08-03 210421" src="https://github.com/user-attachments/assets/5ea7fbaf-1fe1-49cb-938d-e5824fc0b0be" />
 
-# Garment Inventory System- Professional Inventory Management System
+# Garment Inventory System - Professional Inventory Management System
 
 A comprehensive Web-Based Garment/Inventory Management System built with **Django** and **MongoDB** to track garments, manage sales, handle purchases, and generate detailed business analytics.
 
@@ -101,6 +101,35 @@ python manage.py runserver
 ```
 
 The application will be available at: `http://127.0.0.1:8000/`
+
+## Vercel Deployment
+
+This project can deploy to Vercel using `vercel.json`, `.python-version`, and `pyproject.toml`.
+
+> Use Python 3.12 on Vercel for best compatibility with Django 3.1 and the installed packages.
+
+1. Install the Vercel CLI if you have not already:
+```bash
+npm install -g vercel
+```
+2. Log in and link the project:
+```bash
+vercel login
+vercel
+```
+3. Set production environment variables in Vercel:
+- `SECRET_KEY` (required)
+- `DEBUG=False`
+- `ALLOWED_HOSTS` (for example `your-app.vercel.app`)
+- `MONGODB_URI` (MongoDB connection string)
+- `MONGODB_NAME` (optional, default: `garment_db`)
+
+4. Deploy:
+```bash
+vercel --prod
+```
+
+> Note: For local testing, `MONGODB_URI` is optional. If not set, the app falls back to SQLite.
 
 ## Usage
 
@@ -302,4 +331,4 @@ For issues or questions:
 - Chart.js for Analytics
 - Django Admin Interface
 
-Enjoy using GarmentPro!
+Enjoy using Garment Storez!

@@ -1,33 +1,140 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
 <div class="topbar">
-    <h4>Sales</h4>
-    <a href="/sales/add/" class="btn btn-primary-custom">Add Sale</a>
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-cart-check-fill text-success"></i> Sales Transactions</h4>
+            <span class="topbar-subtitle">Record POS sales, customer receipts, and review revenue logs</span>
+        </div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a href="/sales/add/" class="btn btn-primary-custom">
+            <i class="bi bi-plus-circle-fill"></i> Record New Sale
+        </a>
+    </div>
 </div>
+
+<!-- Search & Export Toolbar -->
+<div class="card mb-4 border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+    <div class="card-body p-3">
+        <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-md-5">
+                <div class="search-box-wrapper w-100">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="saleSearchInput" class="search-box w-100" placeholder="Search sales by garment, customer...">
+                </div>
+            </div>
+            <div class="col-md-4 text-end d-flex gap-2 justify-content-end">
+                <button onclick="exportSalesCSV()" class="btn btn-sm btn-secondary-custom">
+                    <i class="bi bi-download"></i> Export CSV
+                </button>
+                <button onclick="window.print()" class="btn btn-sm btn-secondary-custom">
+                    <i class="bi bi-printer"></i> Print Log
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="table-card">
-    <table class="table mb-0">
-        <thead>
-            <tr>
-                <th>No</th><th>Garment</th><th>Qty Sold</th><th>Sale Price</th>
-                <th>Total</th><th>Customer</th><th>Date</th><th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for sale in sales %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td><strong>{{ sale.garment.name }}</strong></td>
-                <td>{{ sale.quantity_sold }}</td>
-                <td>Rs {{ sale.sale_price }}</td>
-                <td style="color:#16a34a;font-weight:700;">Rs {{ sale.total_amount }}</td>
-                <td>{{ sale.customer_name|default:"N/A" }}</td>
-                <td>{{ sale.sale_date|date:"d M Y" }}</td>
-                <td><a href="/sales/delete/{{ sale.pk }}/" class="btn btn-sm btn-outline-danger">Delete</a></td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="8" style="text-align:center;padding:24px;color:#94a3b8;">No sales yet.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Recorded Sales History</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2" id="salesCountBadge">Total Sales: {{ sales|length }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0" id="salesTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Garment Item</th>
+                    <th>Qty Sold</th>
+                    <th>Unit Sale Price</th>
+                    <th>Total Amount</th>
+                    <th>Customer Name</th>
+                    <th>Date & Time</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in sales %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ sale.garment.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border px-3 py-1">{{ sale.quantity_sold }} pcs</span></td>
+                    <td>Rs {{ sale.sale_price }}</td>
+                    <td><strong class="text-success fs-6">Rs {{ sale.total_amount }}</strong></td>
+                    <td>
+                        {% if sale.customer_name %}
+                        <span class="fw-semibold"><i class="bi bi-person me-1"></i>{{ sale.customer_name }}</span>
+                        {% else %}
+                        <span class="text-muted small">Walk-in Customer</span>
+                        {% endif %}
+                    </td>
+                    <td><small class="text-muted">{{ sale.sale_date|date:"d M Y, H:i" }}</small></td>
+                    <td class="text-end">
+                        <a href="/sales/delete/{{ sale.pk }}/" class="btn btn-sm btn-outline-danger-custom" title="Delete Sale Record">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr id="emptySalesRow">
+                    <td colspan="8" class="text-center py-5 text-muted">
+                        <i class="bi bi-cart-x fs-1 d-block mb-2 text-secondary"></i>
+                        <h5>No sales recorded yet</h5>
+                        <p class="small text-muted mb-3">Record your first sale to update garment stock automatically.</p>
+                        <a href="/sales/add/" class="btn btn-sm btn-primary-custom"><i class="bi bi-plus-circle"></i> Record First Sale</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
+
+<script>
+    const saleSearchInput = document.getElementById('saleSearchInput');
+    const salesCountBadge = document.getElementById('salesCountBadge');
+
+    saleSearchInput.addEventListener('keyup', function() {
+        const query = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#salesTable tbody tr:not(#emptySalesRow)');
+        let visible = 0;
+
+        rows.forEach(row => {
+            if (row.textContent.toLowerCase().includes(query)) {
+                row.style.display = '';
+                visible++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        salesCountBadge.innerText = `Showing ${visible} sales`;
+    });
+
+    function exportSalesCSV() {
+        let csv = [];
+        const rows = document.querySelectorAll('#salesTable tr');
+        rows.forEach(row => {
+            if (row.style.display !== 'none') {
+                let cols = Array.from(row.querySelectorAll('td, th'))
+                    .slice(0, 7)
+                    .map(c => '"' + c.innerText.replace(/"/g, '""').replace(/\n/g, ' ') + '"');
+                csv.push(cols.join(','));
+            }
+        });
+        const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Garment_Storez_Sales_History.csv';
+        a.click();
+    }
+</script>
 {% endblock %}

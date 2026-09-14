@@ -1,10 +1,10 @@
 @echo off
-REM GarmentPro Setup Script for Windows
+REM Garment Storez Setup Script for Windows
 REM This script sets up the Django project and MongoDB integration
 
 echo.
 echo ===============================================
-echo   GarmentPro - Inventory Management System
+echo   Garment Storez - Inventory Management System
 echo   Setup Script for Windows
 echo ===============================================
 echo.

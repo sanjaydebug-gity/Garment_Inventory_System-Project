@@ -1,91 +1,146 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
-<style>
-.rc{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
-.rt{font-weight:700;font-size:0.95rem;color:#1e293b;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #f1f5f9;}
-.nb{border-radius:12px;padding:20px;text-align:center;margin-bottom:16px;}
-.nb .nv{font-size:1.7rem;font-weight:800;display:block;margin-bottom:4px;}
-.nb .nl{font-size:0.78rem;font-weight:500;display:block;}
-.b1{background:#eff6ff;color:#1d4ed8;}.b2{background:#fff7ed;color:#c2410c;}
-.b3{background:#f0fdf4;color:#15803d;}.b4{background:#fef2f2;color:#dc2626;}.b5{background:#f5f3ff;color:#6d28d9;}
-.rth{background:#f8fafc;font-size:0.73rem;font-weight:700;text-transform:uppercase;color:#64748b;padding:10px 14px;border-bottom:1px solid #e2e8f0;}
-.rtd{padding:11px 14px;font-size:0.86rem;color:#334155;border-color:#f1f5f9;}
-.ton{background:#667eea;color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:0.82rem;cursor:pointer;margin-right:6px;}
-.tof{background:#f1f5f9;color:#64748b;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:0.82rem;cursor:pointer;margin-right:6px;}
-.ag{color:#16a34a;font-weight:700;}.ar{color:#dc2626;font-weight:700;}
-</style>
 <div class="topbar">
-    <h4>Reports and Analytics</h4>
-    <span style="font-size:0.85rem;color:#64748b;">Business overview</span>
-</div>
-<div class="row g-3 mb-3">
-    <div class="col-6 col-md-3"><div class="nb b1"><span class="nv">{{ total_sales_amount }}</span><span class="nl">Sales Revenue (Rs)</span></div></div>
-    <div class="col-6 col-md-3"><div class="nb b2"><span class="nv">{{ total_purchase_amount }}</span><span class="nl">Purchase Cost (Rs)</span></div></div>
-    <div class="col-6 col-md-3">
-        {% if profit >= 0 %}<div class="nb b3"><span class="nv">{{ profit }}</span><span class="nl">Net Profit (Rs)</span></div>
-        {% else %}<div class="nb b4"><span class="nv">{{ profit }}</span><span class="nl">Net Loss (Rs)</span></div>{% endif %}
-    </div>
-    <div class="col-6 col-md-3"><div class="nb b5"><span class="nv">{{ total_garments }}</span><span class="nl">Total Garments</span></div></div>
-</div>
-<div class="row g-3 mb-4">
-    <div class="col-md-6"><div class="nb b3"><span class="nv">{{ low_stock_count }}</span><span class="nl">Low Stock Items</span></div></div>
-    <div class="col-md-6"><div class="nb b5"><span class="nv">{{ sales|length }}</span><span class="nl">Recorded Sales</span></div></div>
-</div>
-<div class="rc"><div class="rt">Revenue vs Cost vs Profit</div><canvas id="myBar" height="100"></canvas></div>
-<div class="row g-3 mb-3">
-    <div class="col-md-6"><div class="rc"><div class="rt">Revenue Split</div><canvas id="myDonut" height="250"></canvas></div></div>
-    <div class="col-md-6"><div class="rc"><div class="rt">Sales Trend</div><canvas id="myLine" height="250"></canvas></div></div>
-</div>
-<div class="rc">
-    <div style="margin-bottom:14px;">
-        <button class="ton" id="b1" onclick="sw(1)">Sales History</button>
-        <button class="tof" id="b2" onclick="sw(2)">Purchase History</button>
-    </div>
-    <div id="t1">
-        <table class="table mb-0">
-            <thead><tr><th class="rth">No</th><th class="rth">Garment</th><th class="rth">Qty</th><th class="rth">Price</th><th class="rth">Total</th><th class="rth">Customer</th><th class="rth">Date</th></tr></thead>
-            <tbody>
-                {% for item in sales %}
-                <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment.name }}</strong></td><td class="rtd">{{ item.quantity_sold }}</td><td class="rtd">Rs {{ item.sale_price }}</td><td class="rtd ag">Rs {{ item.total_amount }}</td><td class="rtd">{{ item.customer_name|default:"N/A" }}</td><td class="rtd">{{ item.sale_date|date:"d M Y" }}</td></tr>
-                {% empty %}<tr><td colspan="7" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No sales yet</td></tr>{% endfor %}
-            </tbody>
-        </table>
-    </div>
-    <div id="t2" style="display:none;">
-        <table class="table mb-0">
-            <thead><tr><th class="rth">No</th><th class="rth">Garment</th><th class="rth">Qty</th><th class="rth">Price</th><th class="rth">Total</th><th class="rth">Supplier</th><th class="rth">Date</th></tr></thead>
-            <tbody>
-                {% for item in purchases %}
-                <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment.name }}</strong></td><td class="rtd">{{ item.quantity_bought }}</td><td class="rtd">Rs {{ item.purchase_price }}</td><td class="rtd ar">Rs {{ item.total_amount }}</td><td class="rtd">{{ item.supplier_name|default:"N/A" }}</td><td class="rtd">{{ item.purchase_date|date:"d M Y" }}</td></tr>
-                {% empty %}<tr><td colspan="7" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No purchases yet</td></tr>{% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-<div class="row g-3 mb-4">
-    <div class="col-md-6">
-        <div class="table-card">
-            <div class="card-header">Best Selling Products</div>
-            <table class="table mb-0">
-                <thead><tr><th class="rth">Rank</th><th class="rth">Garment</th><th class="rth">Qty Sold</th></tr></thead>
-                <tbody>
-                    {% for item in top_selling %}
-                    <tr><td class="rtd">{{ forloop.counter }}</td><td class="rtd"><strong>{{ item.garment__name }}</strong></td><td class="rtd">{{ item.total_sold }}</td></tr>
-                    {% empty %}
-                    <tr><td colspan="3" class="rtd" style="text-align:center;color:#94a3b8;padding:20px;">No top selling data yet</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-bar-chart-line-fill text-success"></i> Reports & Business Insights</h4>
+            <span class="topbar-subtitle">Financial performance overview, revenue analytics, and transaction logs</span>
         </div>
     </div>
+    <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <button onclick="window.print()" class="btn btn-secondary-custom">
+            <i class="bi bi-printer"></i> Print Report
+        </button>
+    </div>
+</div>
+
+<!-- Key Performance Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="icon-box box-sales"><i class="bi bi-currency-dollar"></i></div>
+            <h3 class="data-counter" data-target="{{ total_sales_amount|default:0 }}">Rs {{ total_sales_amount|default:0 }}</h3>
+            <p>Sales Revenue</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="icon-box box-purchases"><i class="bi bi-wallet2"></i></div>
+            <h3 class="data-counter text-warning" data-target="{{ total_purchase_amount|default:0 }}">Rs {{ total_purchase_amount|default:0 }}</h3>
+            <p>Purchase Costs</p>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="icon-box box-garments"><i class="bi bi-graph-up-arrow"></i></div>
+            {% if profit >= 0 %}
+            <h3 class="data-counter text-success" data-target="{{ profit|default:0 }}">Rs {{ profit|default:0 }}</h3>
+            <p>Estimated Net Profit</p>
+            {% else %}
+            <h3 class="data-counter text-danger" data-target="{{ profit|default:0 }}">Rs {{ profit|default:0 }}</h3>
+            <p>Estimated Net Loss</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="icon-box box-alerts"><i class="bi bi-exclamation-octagon-fill"></i></div>
+            <h3 class="data-counter text-danger" data-target="{{ low_stock_count|default:0 }}">{{ low_stock_count|default:0 }}</h3>
+            <p>Low Stock Items</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="card mb-4 border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+    <div class="card-header bg-transparent p-4 border-bottom" style="border-color: var(--eco-sage-border) !important;">
+        <h5 class="fw-bold m-0"><i class="bi bi-bar-chart-fill text-success me-2"></i> Financial Performance Comparison</h5>
+    </div>
+    <div class="card-body p-4">
+        <canvas id="myBar" height="100"></canvas>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
     <div class="col-md-6">
-        <div class="table-card">
-            <div class="card-header">Recent Low Stock</div>
-            <div class="p-4">
-                <p class="mb-2 text-muted">This report shows current low-stock garments.</p>
-                <p class="mb-0"><strong>{{ low_stock_count }}</strong> garments below reorder threshold.</p>
+        <div class="card h-100 border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+            <div class="card-header bg-transparent p-4 border-bottom" style="border-color: var(--eco-sage-border) !important;">
+                <h5 class="fw-bold m-0"><i class="bi bi-pie-chart-fill text-primary me-2"></i> Revenue vs Cost Split</h5>
+            </div>
+            <div class="card-body p-4">
+                <canvas id="myDonut" height="240"></canvas>
             </div>
         </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+            <div class="card-header bg-transparent p-4 border-bottom" style="border-color: var(--eco-sage-border) !important;">
+                <h5 class="fw-bold m-0"><i class="bi bi-graph-up text-success me-2"></i> Daily Sales Trend</h5>
+            </div>
+            <div class="card-body p-4">
+                <canvas id="myLine" height="240"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Switchable Detailed Log Table Card -->
+<div class="table-card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-primary-custom" id="b1" onclick="sw(1)"><i class="bi bi-cart-check me-1"></i> Sales History</button>
+            <button class="btn btn-sm btn-secondary-custom" id="b2" onclick="sw(2)"><i class="bi bi-bag-plus me-1"></i> Purchase History</button>
+        </div>
+    </div>
+    <div id="t1" class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>#</th><th>Garment Name</th><th>Qty Sold</th><th>Unit Price</th><th>Total Amount</th><th>Customer</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                {% for item in sales %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ item.garment.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border">{{ item.quantity_sold }} pcs</span></td>
+                    <td>Rs {{ item.sale_price }}</td>
+                    <td><strong class="text-success">Rs {{ item.total_amount }}</strong></td>
+                    <td>{{ item.customer_name|default:"Walk-in Customer" }}</td>
+                    <td><small class="text-muted">{{ item.sale_date|date:"d M Y, H:i" }}</small></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center py-4 text-muted">No sales records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div id="t2" class="table-responsive" style="display:none;">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>#</th><th>Garment Name</th><th>Qty Bought</th><th>Unit Price</th><th>Total Spend</th><th>Supplier</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                {% for item in purchases %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ item.garment.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border">+{{ item.quantity_bought }} pcs</span></td>
+                    <td>Rs {{ item.purchase_price }}</td>
+                    <td><strong class="text-primary">Rs {{ item.total_amount }}</strong></td>
+                    <td>{{ item.supplier_name|default:"Standard Supplier" }}</td>
+                    <td><small class="text-muted">{{ item.purchase_date|date:"d M Y, H:i" }}</small></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center py-4 text-muted">No purchase records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
 {% endblock %}
@@ -95,8 +150,8 @@
 function sw(n) {
     document.getElementById('t1').style.display = n === 1 ? 'block' : 'none';
     document.getElementById('t2').style.display = n === 2 ? 'block' : 'none';
-    document.getElementById('b1').className = n === 1 ? 'ton' : 'tof';
-    document.getElementById('b2').className = n === 2 ? 'ton' : 'tof';
+    document.getElementById('b1').className = n === 1 ? 'btn btn-sm btn-primary-custom' : 'btn btn-sm btn-secondary-custom';
+    document.getElementById('b2').className = n === 2 ? 'btn btn-sm btn-primary-custom' : 'btn btn-sm btn-secondary-custom';
 }
 
 var ts = parseFloat("{{ total_sales_amount }}") || 0;
@@ -106,11 +161,11 @@ var pr = parseFloat("{{ profit }}") || 0;
 new Chart(document.getElementById('myBar').getContext('2d'), {
     type: 'bar',
     data: {
-        labels: ['Sales', 'Cost', 'Profit'],
+        labels: ['Sales Revenue', 'Purchase Cost', 'Net Profit/Loss'],
         datasets: [{
             data: [ts, tp, pr],
-            backgroundColor: ['#667eea', '#f97316', '#10b981'],
-            borderRadius: 8,
+            backgroundColor: ['#2d5a27', '#d97706', pr >= 0 ? '#16a34a' : '#dc2626'],
+            borderRadius: 10,
             borderSkipped: false
         }]
     },
@@ -124,16 +179,16 @@ new Chart(document.getElementById('myBar').getContext('2d'), {
 new Chart(document.getElementById('myDonut').getContext('2d'), {
     type: 'doughnut',
     data: {
-        labels: ['Revenue', 'Cost'],
+        labels: ['Sales Revenue', 'Purchase Spend'],
         datasets: [{
             data: [ts, tp],
-            backgroundColor: ['#667eea', '#f97316'],
+            backgroundColor: ['#2d5a27', '#d97706'],
             borderWidth: 0
         }]
     },
     options: {
         responsive: true,
-        cutout: '65%',
+        cutout: '68%',
         plugins: { legend: { position: 'bottom' } }
     }
 });
@@ -149,10 +204,11 @@ new Chart(document.getElementById('myLine').getContext('2d'), {
         labels: lbls,
         datasets: [{
             data: vals,
-            borderColor: '#667eea',
-            backgroundColor: 'rgba(102,126,234,0.08)',
-            borderWidth: 2,
-            pointRadius: 4,
+            borderColor: '#2d5a27',
+            backgroundColor: 'rgba(45,90,39,0.08)',
+            borderWidth: 3,
+            pointRadius: 5,
+            pointBackgroundColor: '#2d5a27',
             tension: 0.4,
             fill: true
         }]

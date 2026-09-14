@@ -1,67 +1,169 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
-<div class="topbar"><h4>{{ title }}</h4></div>
-<div style="max-width:700px;margin:0 auto;background:white;border-radius:14px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
-    <h4 style="font-weight:700;color:#1e293b;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;">{{ title }}</h4>
-    <form method="POST" novalidate>
-        {% csrf_token %}
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger" role="alert">
-                {% for error in form.non_field_errors %}
-                    <p style="margin:4px 0;">{{ error }}</p>
-                {% endfor %}
-            </div>
-        {% endif %}
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Garment Name</label>
-                {{ form.name }}
-                {% if form.name.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.name.errors }}</p>{% endif %}
-            </div>
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Category</label>
-                {{ form.category }}
-                {% if form.category.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.category.errors }}</p>{% endif %}
-            </div>
+<div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-box-seam-fill"></i> {{ title|default:"Garment Details" }}</h4>
+            <span class="topbar-subtitle">Create or modify garment items, size variants, colors, and stock attributes</span>
         </div>
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Size</label>
-                {{ form.size }}
-                {% if form.size.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.size.errors }}</p>{% endif %}
-            </div>
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Color</label>
-                {{ form.color }}
-                {% if form.color.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.color.errors }}</p>{% endif %}
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Quantity</label>
-                {{ form.quantity }}
-                {% if form.quantity.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.quantity.errors }}</p>{% endif %}
-            </div>
-            <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold">Price (Rs)</label>
-                {{ form.price }}
-                {% if form.price.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.price.errors }}</p>{% endif %}
-            </div>
-        </div>
-        <div class="mb-3">
-            <label class="form-label fw-bold">Supplier</label>
-            {{ form.supplier }}
-            {% if form.supplier.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.supplier.errors }}</p>{% endif %}
-        </div>
-        <div class="mb-3">
-            <label class="form-label fw-bold">Description</label>
-            {{ form.description }}
-            {% if form.description.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.description.errors }}</p>{% endif %}
-        </div>
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary-custom">Save</button>
-            <a href="/garments/" class="btn btn-secondary">Cancel</a>
-        </div>
-    </form>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a href="/garments/" class="btn btn-secondary-custom">
+            <i class="bi bi-arrow-left"></i> Back to Catalog
+        </a>
+    </div>
 </div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+            <div class="card-header bg-transparent p-4 border-bottom" style="border-color: var(--eco-sage-border) !important;">
+                <h5 class="fw-bold m-0"><i class="bi bi-pencil-square text-success me-2"></i> {{ title|default:"Garment Information Form" }}</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" id="garmentForm" class="needs-validation">
+                    {% csrf_token %}
+
+                    <!-- Section 1: Basic Information -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wider mb-3">
+                            <i class="bi bi-info-circle-fill me-1"></i> 1. Basic Information
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label" for="id_name">Garment Item Name <span class="text-danger">*</span></label>
+                                {{ form.name }}
+                                <small class="text-muted">Unique name for this garment item (e.g., Men Blue Denim Jacket).</small>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="id_category">Category <span class="text-danger">*</span></label>
+                                {{ form.category }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="id_description">Product Description</label>
+                                {{ form.description }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: var(--eco-sage-border);">
+
+                    <!-- Section 2: Pricing & Inventory -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wider mb-3">
+                            <i class="bi bi-currency-dollar me-1"></i> 2. Pricing & Stock Inventory
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="id_price">Unit Selling Price (Rs) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0">Rs</span>
+                                    {{ form.price }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="id_quantity">Current Stock Quantity <span class="text-danger">*</span></label>
+                                {{ form.quantity }}
+                                <small class="text-muted">Stock level below 5 units triggers Restock Warning alerts.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: var(--eco-sage-border);">
+
+                    <!-- Section 3: Variants & Supplier -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wider mb-3">
+                            <i class="bi bi-tag-fill me-1"></i> 3. Variant Specifications & Supplier
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label" for="id_size">Size Variant <span class="text-danger">*</span></label>
+                                {{ form.size }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="id_color">Color Name <span class="text-danger">*</span></label>
+                                {{ form.color }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="id_supplier">Supplier / Manufacturer</label>
+                                {{ form.supplier }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: var(--eco-sage-border);">
+
+                    <!-- Section 4: Image Upload -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wider mb-3">
+                            <i class="bi bi-image-fill me-1"></i> 4. Product Image Upload
+                        </h6>
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-8">
+                                <label class="form-label" for="id_image">Garment Photo / Thumbnail</label>
+                                {{ form.image }}
+                                <small class="text-muted d-block mt-1">Upload high quality image (.png, .jpg, .jpeg)</small>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div id="imagePreviewBox" class="border rounded-4 p-3 d-flex flex-column align-items-center justify-content-center" style="min-height: 120px; background: var(--eco-sage-light); border-color: var(--eco-sage-border) !important;">
+                                    {% if form.instance.image %}
+                                        <img src="{{ form.instance.image.url }}" alt="Preview" class="img-fluid rounded mb-2" style="max-height: 90px; object-fit: contain;">
+                                        <small class="text-success fw-bold">Current Image</small>
+                                    {% else %}
+                                        <i class="bi bi-image fs-1 text-muted"></i>
+                                        <small class="text-muted">Image Preview</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Action Buttons -->
+                    <div class="d-flex justify-content-end gap-3 pt-3 border-top" style="border-color: var(--eco-sage-border) !important;">
+                        <a href="/garments/" class="btn btn-secondary-custom">Cancel</a>
+                        <button type="submit" class="btn btn-primary-custom px-4" id="submitBtn">
+                            <i class="bi bi-check-circle-fill"></i> Save Garment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Live Image Preview script
+    const imageInput = document.querySelector('input[type="file"]');
+    const previewBox = document.getElementById('imagePreviewBox');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewBox.innerHTML = `
+                        <img src="${e.target.result}" class="img-fluid rounded mb-2" style="max-height: 90px; object-fit: contain;">
+                        <small class="text-success fw-bold">New Image Selected</small>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    // Submit Loading State
+    document.getElementById('garmentForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status"></span> Saving...`;
+    });
+</script>
 {% endblock %}

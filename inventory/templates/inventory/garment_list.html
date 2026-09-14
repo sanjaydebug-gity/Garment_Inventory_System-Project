@@ -1,81 +1,251 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
 <style>
-.dot { width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #cccccc;vertical-align:middle;margin-right:6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.15); vertical-align: middle; margin-right: 6px; }
 .dot-red{background-color:#ef4444;}.dot-blue{background-color:#3b82f6;}.dot-green{background-color:#22c55e;}
-.dot-black{background-color:#1e293b;}.dot-white{background-color:#f1f5f9;}.dot-yellow{background-color:#eab308;}
+.dot-black{background-color:#1e293b;}.dot-white{background-color:#ffffff;}.dot-yellow{background-color:#eab308;}
 .dot-pink{background-color:#ec4899;}.dot-orange{background-color:#f97316;}.dot-purple{background-color:#a855f7;}
 .dot-brown{background-color:#92400e;}.dot-grey{background-color:#94a3b8;}.dot-gray{background-color:#94a3b8;}
-.dot-navy{background-color:#1e3a5f;}.dot-default{background-color:#e2e8f0;}
+.dot-navy{background-color:#1e3a5f;}.dot-default{background-color:#cbd5e1;}
 </style>
+
 <div class="topbar">
-    <h4>Garments</h4>
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-box-seam-fill"></i> Garments Inventory Catalog</h4>
+            <span class="topbar-subtitle">Manage garment items, sizes, colors, pricing, and live stock status</span>
+        </div>
+    </div>
     <div class="d-flex gap-2 align-items-center">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search garments...">
-        <a href="/garments/add/" class="btn btn-primary-custom">Add Garment</a>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a href="/customer/" target="_blank" class="btn btn-secondary-custom">
+            <i class="bi bi-shop"></i> View Storefront
+        </a>
+        <a href="/garments/add/" class="btn btn-primary-custom">
+            <i class="bi bi-plus-lg"></i> Add & Upload Stock
+        </a>
     </div>
 </div>
-<div class="table-card">
-    <table class="table mb-0" id="garmentTable">
-        <thead>
-            <tr>
-                <th>No</th><th>Name</th><th>Category</th><th>Size</th>
-                <th>Color</th><th>Stock</th><th>Price</th><th>Supplier</th><th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for g in garments %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td><strong>{{ g.name }}</strong></td>
-                <td>{{ g.category }}</td>
-                <td><span class="size-badge">{{ g.size }}</span></td>
-                <td>
-                    {% with c=g.color|lower|cut:" " %}
-                    {% if c == "red" %}<span class="dot dot-red"></span>
-                    {% elif c == "blue" %}<span class="dot dot-blue"></span>
-                    {% elif c == "green" %}<span class="dot dot-green"></span>
-                    {% elif c == "black" %}<span class="dot dot-black"></span>
-                    {% elif c == "white" %}<span class="dot dot-white"></span>
-                    {% elif c == "yellow" %}<span class="dot dot-yellow"></span>
-                    {% elif c == "pink" %}<span class="dot dot-pink"></span>
-                    {% elif c == "orange" %}<span class="dot dot-orange"></span>
-                    {% elif c == "purple" %}<span class="dot dot-purple"></span>
-                    {% elif c == "brown" %}<span class="dot dot-brown"></span>
-                    {% elif c == "grey" or c == "gray" %}<span class="dot dot-grey"></span>
-                    {% elif c == "navy" %}<span class="dot dot-navy"></span>
-                    {% else %}<span class="dot dot-default"></span>
-                    {% endif %}
-                    {% endwith %}
-                    {{ g.color }}
-                </td>
-                <td>
-                    {% if g.quantity < 5 %}
-                    <span class="stock-low">{{ g.quantity }}</span>
-                    {% else %}
-                    <span class="stock-ok">{{ g.quantity }}</span>
-                    {% endif %}
-                </td>
-                <td><strong>Rs {{ g.price }}</strong></td>
-                <td>{% if g.supplier %}{{ g.supplier }}{% else %}N/A{% endif %}</td>
-                <td>
-                    <a href="/garments/edit/{{ g.pk }}/" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
-                    <a href="/garments/delete/{{ g.pk }}/" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="9" style="text-align:center;padding:24px;color:#94a3b8;">No garments found.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+<!-- Filter & Export Toolbar -->
+<div class="card mb-4 border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+    <div class="card-body p-3">
+        <div class="row g-3 align-items-center">
+            <!-- Fast Search Input -->
+            <div class="col-lg-4 col-md-6">
+                <div class="search-box-wrapper w-100">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchInput" class="search-box w-100" placeholder="Search garment name, supplier, color...">
+                </div>
+            </div>
+            <!-- Category Filter -->
+            <div class="col-lg-2 col-md-3 col-6">
+                <select id="categoryFilter" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for g in garments %}
+                        {% ifchanged g.category %}<option value="{{ g.category }}">{{ g.category }}</option>{% endifchanged %}
+                    {% endfor %}
+                </select>
+            </div>
+            <!-- Size Filter -->
+            <div class="col-lg-2 col-md-3 col-6">
+                <select id="sizeFilter" class="form-select">
+                    <option value="">All Sizes</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+            <!-- Stock Status Filter -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <select id="stockFilter" class="form-select">
+                    <option value="">All Stock Status</option>
+                    <option value="IN STOCK">In Stock (>= 5)</option>
+                    <option value="LOW STOCK">Low Stock (< 5)</option>
+                    <option value="OUT OF STOCK">Out of Stock (0)</option>
+                </select>
+            </div>
+            <!-- Export Tools -->
+            <div class="col-lg-2 col-md-4 col-6 d-flex gap-2 justify-content-end">
+                <button onclick="exportCSV()" class="btn btn-sm btn-secondary-custom w-100" title="Export table data to CSV">
+                    <i class="bi bi-download"></i> CSV
+                </button>
+                <button onclick="window.print()" class="btn btn-sm btn-secondary-custom" title="Print catalog table">
+                    <i class="bi bi-printer"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- Table Card -->
+<div class="table-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Total Garments Listed: <strong>{{ garments|length }}</strong></span>
+        <span class="badge bg-light text-dark border px-3 py-2" id="visibleCountBadge">Showing {{ garments|length }} items</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0 align-middle" id="garmentTable">
+            <thead>
+                <tr>
+                    <th style="width: 45px;">#</th>
+                    <th style="width: 65px;">Photo</th>
+                    <th>Garment Name</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Color</th>
+                    <th>Live Stock</th>
+                    <th>Unit Price</th>
+                    <th>Supplier</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in garments %}
+                <tr data-category="{{ g.category }}" data-size="{{ g.size }}" data-stock="{% if g.quantity == 0 %}OUT OF STOCK{% elif g.quantity < 5 %}LOW STOCK{% else %}IN STOCK{% endif %}">
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td>
+                        {% if g.image %}
+                            <img src="{{ g.image.url }}" alt="{{ g.name }}" style="width: 46px; height: 54px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--eco-sage-border);" loading="lazy">
+                        {% else %}
+                            <div style="width: 46px; height: 54px; background: var(--eco-sage-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--eco-text-muted);">
+                                <i class="bi bi-image"></i>
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <strong class="text-dark d-block">{{ g.name }}</strong>
+                        {% if g.description %}<small class="text-muted">{{ g.description|truncatechars:38 }}</small>{% endif %}
+                    </td>
+                    <td><span class="badge bg-light text-dark border">{{ g.category }}</span></td>
+                    <td><span class="size-badge">{{ g.size }}</span></td>
+                    <td>
+                        {% with c=g.color|lower|cut:" " %}
+                        {% if c == "red" %}<span class="dot dot-red"></span>
+                        {% elif c == "blue" %}<span class="dot dot-blue"></span>
+                        {% elif c == "green" %}<span class="dot dot-green"></span>
+                        {% elif c == "black" %}<span class="dot dot-black"></span>
+                        {% elif c == "white" %}<span class="dot dot-white"></span>
+                        {% elif c == "yellow" %}<span class="dot dot-yellow"></span>
+                        {% elif c == "pink" %}<span class="dot dot-pink"></span>
+                        {% elif c == "orange" %}<span class="dot dot-orange"></span>
+                        {% elif c == "purple" %}<span class="dot dot-purple"></span>
+                        {% elif c == "brown" %}<span class="dot dot-brown"></span>
+                        {% elif c == "grey" or c == "gray" %}<span class="dot dot-grey"></span>
+                        {% elif c == "navy" %}<span class="dot dot-navy"></span>
+                        {% else %}<span class="dot dot-default"></span>
+                        {% endif %}
+                        {% endwith %}
+                        {{ g.color }}
+                    </td>
+                    <td>
+                        {% if g.quantity == 0 %}
+                        <span class="stock-badge-out-of-stock"><i class="bi bi-x-circle-fill"></i> OUT OF STOCK (0)</span>
+                        {% elif g.quantity < 5 %}
+                        <span class="stock-badge-low-stock"><i class="bi bi-exclamation-circle-fill"></i> LOW STOCK ({{ g.quantity }})</span>
+                        {% else %}
+                        <span class="stock-badge-in-stock"><i class="bi bi-check-circle-fill"></i> IN STOCK ({{ g.quantity }})</span>
+                        {% endif %}
+                    </td>
+                    <td><strong class="text-success">₹{{ g.price }}</strong></td>
+                    <td><small class="text-muted">{% if g.supplier %}{{ g.supplier }}{% else %}N/A{% endif %}</small></td>
+                    <td class="text-end">
+                        <a href="/customer/products/{{ g.pk }}/" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View Live in Storefront">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                        <a href="/garments/edit/{{ g.pk }}/" class="btn btn-sm btn-outline-primary-custom me-1" title="Edit Garment & Image">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="/garments/delete/{{ g.pk }}/" class="btn btn-sm btn-outline-danger-custom" title="Delete Garment">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr id="emptyRow">
+                    <td colspan="9" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                        <h5>No garments found</h5>
+                        <p class="small text-muted mb-3">Add garments to your inventory catalog to start tracking stock.</p>
+                        <a href="/garments/add/" class="btn btn-sm btn-primary-custom"><i class="bi bi-plus-lg"></i> Add First Garment</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <script>
-document.getElementById('searchInput').addEventListener('keyup', function() {
-    var value = this.value.toLowerCase();
-    var rows = document.querySelectorAll('#garmentTable tbody tr');
-    rows.forEach(function(row) {
-        row.style.display = row.textContent.toLowerCase().indexOf(value) > -1 ? '' : 'none';
-    });
-});
+    // Live Table Search & Multi-filter
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sizeFilter = document.getElementById('sizeFilter');
+    const stockFilter = document.getElementById('stockFilter');
+    const visibleCountBadge = document.getElementById('visibleCountBadge');
+
+    function filterTable() {
+        const query = searchInput.value.toLowerCase();
+        const category = categoryFilter.value.toLowerCase();
+        const size = sizeFilter.value.toLowerCase();
+        const stock = stockFilter.value.toLowerCase();
+
+        const rows = document.querySelectorAll('#garmentTable tbody tr:not(#emptyRow)');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            const rowCat = (row.getAttribute('data-category') || '').toLowerCase();
+            const rowSize = (row.getAttribute('data-size') || '').toLowerCase();
+            const rowStock = (row.getAttribute('data-stock') || '').toLowerCase();
+
+            const matchesSearch = text.indexOf(query) > -1;
+            const matchesCat = !category || rowCat === category;
+            const matchesSize = !size || rowSize === size;
+            const matchesStock = !stock || rowStock === stock;
+
+            if (matchesSearch && matchesCat && matchesSize && matchesStock) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        visibleCountBadge.innerText = `Showing ${visibleCount} items`;
+    }
+
+    searchInput.addEventListener('keyup', filterTable);
+    categoryFilter.addEventListener('change', filterTable);
+    sizeFilter.addEventListener('change', filterTable);
+    stockFilter.addEventListener('change', filterTable);
+
+    // Export CSV Helper
+    function exportCSV() {
+        let csv = [];
+        const rows = document.querySelectorAll('#garmentTable tr');
+        rows.forEach(row => {
+            if (row.style.display !== 'none') {
+                let cols = Array.from(row.querySelectorAll('td, th'))
+                    .slice(0, 8)
+                    .map(c => '"' + c.innerText.replace(/"/g, '""').replace(/\n/g, ' ') + '"');
+                csv.push(cols.join(','));
+            }
+        });
+        const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Garment_Storez_Catalog.csv';
+        a.click();
+    }
 </script>
 {% endblock %}

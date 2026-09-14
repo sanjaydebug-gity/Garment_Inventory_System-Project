@@ -49,6 +49,12 @@ class SaleForm(forms.ModelForm):
             'customer_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Customer name (optional)'}),
         }
 
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+        if user:
+            self.fields['garment'].queryset = Garment.objects.filter(owner=user)
+
     def clean(self):
         cleaned_data = super().clean()
         quantity_sold = cleaned_data.get('quantity_sold')
@@ -79,6 +85,12 @@ class PurchaseForm(forms.ModelForm):
             'purchase_price':  forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'step': '0.01', 'placeholder': 'Purchase price per unit in Rs'}),
             'supplier_name':   forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Supplier name (optional)'}),
         }
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+        if user:
+            self.fields['garment'].queryset = Garment.objects.filter(owner=user)
 
     def clean(self):
         cleaned_data = super().clean()

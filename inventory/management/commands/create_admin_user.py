@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 
 class Command(BaseCommand):
-    help = 'Create or update a GarmentPro admin user with a secure password.'
+    help = 'Create or update a Garment Storez admin user with a secure password.'
 
     def add_arguments(self, parser):
         parser.add_argument('username', type=str, help='Admin username')

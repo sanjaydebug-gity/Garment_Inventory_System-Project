@@ -12,6 +12,9 @@ from django.test import TestCase
 from inventory.models import Category, Garment
 
 class GarmentCreationTest(TestCase):
+    def setUp(self):
+        Garment.objects.filter(name="Blue Jeans Male").delete()
+
     def test_can_create_blue_jeans_male(self):
         cat, _ = Category.objects.get_or_create(name="Men")
         garment, created = Garment.objects.get_or_create(
@@ -56,9 +59,9 @@ def run_garment_creation_script():
     )
 
     if created:
-        print(f"✓ Created garment: {garment.name}")
+        print(f"[OK] Created garment: {garment.name}")
     else:
-        print(f"✓ Reused existing garment: {garment.name}")
+        print(f"[OK] Reused existing garment: {garment.name}")
 
     print(f"\nTotal garments now: {Garment.objects.count()}")
 

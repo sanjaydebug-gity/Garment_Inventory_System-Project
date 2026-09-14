@@ -1,10 +1,10 @@
 #!/bin/bash
-# GarmentPro Setup Script for Mac/Linux
+# Garment Storez Setup Script for Mac/Linux
 # This script sets up the Django project and MongoDB integration
 
 echo ""
 echo "==============================================="
-echo "  GarmentPro - Inventory Management System"
+echo "  Garment Storez - Inventory Management System"
 echo "  Setup Script for Mac/Linux"
 echo "==============================================="
 echo ""

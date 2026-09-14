@@ -1,56 +1,117 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
-<div class="topbar"><h4>Stock Alerts</h4></div>
-<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;">
-    <div style="padding:16px 24px;background:#fee2e2;color:#dc2626;font-weight:700;">Critical Stock (Less than 5)</div>
-    <table class="table mb-0">
-        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th><th>Action</th></tr></thead>
-        <tbody>
-            {% for g in low_stock %}
-            <tr>
-                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
-                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
-                <td><span class="stock-low">{{ g.quantity }} left</span></td>
-                <td><a href="/purchases/add/" class="btn btn-sm btn-primary-custom">Restock</a></td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" style="text-align:center;padding:20px;color:#16a34a;">No critical items</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-bell-fill text-danger"></i> Stock Alerts & Reorder Hub</h4>
+            <span class="topbar-subtitle">Monitor stock threshold alerts, critical items, and initiate procurement restocks</span>
+        </div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a href="/purchases/add/" class="btn btn-primary-custom">
+            <i class="bi bi-plus-lg"></i> Quick Purchase Restock
+        </a>
+    </div>
 </div>
-<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;">
-    <div style="padding:16px 24px;background:#fef9c3;color:#ca8a04;font-weight:700;">Warning Stock (5 to 20)</div>
-    <table class="table mb-0">
-        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th></tr></thead>
-        <tbody>
-            {% for g in medium_stock %}
-            <tr>
-                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
-                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
-                <td><span style="background:#fef9c3;color:#ca8a04;padding:4px 10px;border-radius:20px;font-size:0.78rem;font-weight:600;">{{ g.quantity }} left</span></td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="5" style="text-align:center;padding:20px;color:#16a34a;">No warning items</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+<!-- Critical Stock Table Card -->
+<div class="table-card mb-4">
+    <div class="card-header bg-danger-subtle text-danger border-bottom border-danger-subtle d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Critical Stock Alert (Less than 5 units)</span>
+        <span class="badge bg-danger text-white px-3 py-2 rounded-pill">{{ low_stock|length }} Critical Items</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>#</th><th>Garment Name</th><th>Category</th><th>Size</th><th>Stock Status</th><th class="text-end">Action</th></tr>
+            </thead>
+            <tbody>
+                {% for g in low_stock %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ g.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border">{{ g.category }}</span></td>
+                    <td><span class="size-badge">{{ g.size }}</span></td>
+                    <td>
+                        {% if g.quantity == 0 %}
+                        <span class="stock-badge-out-of-stock"><i class="bi bi-x-circle-fill"></i> OUT OF STOCK (0)</span>
+                        {% else %}
+                        <span class="stock-badge-low-stock"><i class="bi bi-exclamation-circle-fill"></i> CRITICAL ({{ g.quantity }} left)</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="/purchases/add/?garment={{ g.id }}" class="btn btn-sm btn-outline-primary-custom">
+                            <i class="bi bi-plus-lg"></i> Restock Item
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center py-4 text-success"><i class="bi bi-check-circle-fill fs-4 d-block mb-1"></i>No critical stock alerts. All stock is sufficient.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
-<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
-    <div style="padding:16px 24px;background:#dcfce7;color:#16a34a;font-weight:700;">Healthy Stock (20 and above)</div>
-    <table class="table mb-0">
-        <thead><tr><th>No</th><th>Garment</th><th>Category</th><th>Size</th><th>Stock</th></tr></thead>
-        <tbody>
-            {% for g in good_stock %}
-            <tr>
-                <td>{{ forloop.counter }}</td><td><strong>{{ g.name }}</strong></td>
-                <td>{{ g.category }}</td><td><span class="size-badge">{{ g.size }}</span></td>
-                <td><span class="stock-ok">{{ g.quantity }}</span></td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="5" style="text-align:center;padding:20px;color:#94a3b8;">No items</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+<!-- Warning Stock Table Card -->
+<div class="table-card mb-4">
+    <div class="card-header bg-warning-subtle text-warning-emphasis border-bottom border-warning-subtle d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-exclamation-circle-fill me-2"></i> Warning Stock Level (5 to 20 units)</span>
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">{{ medium_stock|length }} Warning Items</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>#</th><th>Garment Name</th><th>Category</th><th>Size</th><th>Current Quantity</th></tr>
+            </thead>
+            <tbody>
+                {% for g in medium_stock %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ g.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border">{{ g.category }}</span></td>
+                    <td><span class="size-badge">{{ g.size }}</span></td>
+                    <td><span class="stock-badge-low-stock">{{ g.quantity }} units left</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-4 text-muted">No garments in warning threshold.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Healthy Stock Table Card -->
+<div class="table-card">
+    <div class="card-header bg-success-subtle text-success border-bottom border-success-subtle d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-check-circle-fill me-2"></i> Healthy Stock Inventory (20+ units)</span>
+        <span class="badge bg-success text-white px-3 py-2 rounded-pill">{{ good_stock|length }} Optimal Items</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>#</th><th>Garment Name</th><th>Category</th><th>Size</th><th>Stock Level</th></tr>
+            </thead>
+            <tbody>
+                {% for g in good_stock %}
+                <tr>
+                    <td><small class="text-muted fw-bold">#{{ forloop.counter }}</small></td>
+                    <td><strong>{{ g.name }}</strong></td>
+                    <td><span class="badge bg-light text-dark border">{{ g.category }}</span></td>
+                    <td><span class="size-badge">{{ g.size }}</span></td>
+                    <td><span class="stock-badge-in-stock"><i class="bi bi-check-circle-fill"></i> OPTIMAL ({{ g.quantity }})</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-4 text-muted">No items found in healthy stock range.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

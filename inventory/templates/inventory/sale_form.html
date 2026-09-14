@@ -1,41 +1,135 @@
 {% extends 'inventory/base.html' %}
 {% block content %}
-<div class="topbar"><h4>{{ title }}</h4></div>
-<div style="max-width:600px;margin:0 auto;background:white;border-radius:14px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
-    <h4 style="font-weight:700;color:#1e293b;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;">New Sale Entry</h4>
-    <form method="POST" novalidate>
-        {% csrf_token %}
-        <div class="mb-3">
-            <label class="form-label fw-bold">Garment</label>
-            {{ form.garment }}
-            {% if form.garment.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.garment.errors }}</p>{% endif %}
+<div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+        <div>
+            <h4><i class="bi bi-cart-plus-fill text-success"></i> Point of Sale Transaction</h4>
+            <span class="topbar-subtitle">Record new garment sale, calculate grand totals, and update stock</span>
         </div>
-        <div class="mb-3">
-            <label class="form-label fw-bold">Quantity Sold</label>
-            {{ form.quantity_sold }}
-            {% if form.quantity_sold.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.quantity_sold.errors }}</p>{% endif %}
-        </div>
-        <div class="mb-3">
-            <label class="form-label fw-bold">Sale Price (Rs)</label>
-            {{ form.sale_price }}
-            {% if form.sale_price.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.sale_price.errors }}</p>{% endif %}
-        </div>
-        <div class="mb-3">
-            <label class="form-label fw-bold">Customer Name (Optional)</label>
-            {{ form.customer_name }}
-            {% if form.customer_name.errors %}<p style="color:#dc2626;font-size:0.8rem;margin-top:4px;">{{ form.customer_name.errors }}</p>{% endif %}
-        </div>
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    <p>{{ error }}</p>
-                {% endfor %}
-            </div>
-        {% endif %}
-        <div class="d-flex gap-2 mt-3">
-            <button type="submit" class="btn btn-primary-custom">Save Sale</button>
-            <a href="/sales/" class="btn btn-secondary">Cancel</a>
-        </div>
-    </form>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a href="/sales/" class="btn btn-secondary-custom">
+            <i class="bi bi-arrow-left"></i> Back to Sales
+        </a>
+    </div>
 </div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4" style="background: var(--eco-card-bg); border: 1px solid var(--eco-sage-border) !important;">
+            <div class="card-header bg-transparent p-4 border-bottom" style="border-color: var(--eco-sage-border) !important;">
+                <h5 class="fw-bold m-0"><i class="bi bi-receipt text-success me-2"></i> POS Sale Checkout Form</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" id="saleForm" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label" for="id_garment">Select Garment Item <span class="text-danger">*</span></label>
+                        {{ form.garment }}
+                        {% if form.garment.errors %}
+                        <div class="text-danger small mt-1">{{ form.garment.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label" for="id_quantity_sold">Quantity Sold <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="adjustQty(-1)"><i class="bi bi-dash"></i></button>
+                                {{ form.quantity_sold }}
+                                <button type="button" class="btn btn-outline-secondary" onclick="adjustQty(1)"><i class="bi bi-plus"></i></button>
+                            </div>
+                            {% if form.quantity_sold.errors %}
+                            <div class="text-danger small mt-1">{{ form.quantity_sold.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="id_sale_price">Sale Price per Unit (Rs) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0">Rs</span>
+                                {{ form.sale_price }}
+                            </div>
+                            {% if form.sale_price.errors %}
+                            <div class="text-danger small mt-1">{{ form.sale_price.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="id_customer_name">Customer Name / Reference (Optional)</label>
+                        {{ form.customer_name }}
+                        {% if form.customer_name.errors %}
+                        <div class="text-danger small mt-1">{{ form.customer_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Live Total Preview Card -->
+                    <div class="p-3 mb-4 rounded-3 border d-flex justify-content-between align-items-center" style="background: var(--eco-sage-light); border-color: var(--eco-sage-border) !important;">
+                        <div>
+                            <span class="text-muted small fw-bold text-uppercase d-block">Estimated Transaction Total</span>
+                            <small class="text-muted">Calculated as Quantity × Unit Sale Price</small>
+                        </div>
+                        <div>
+                            <h3 class="m-0 fw-bold text-success" id="liveTotalDisplay">Rs 0.00</h3>
+                        </div>
+                    </div>
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger mb-4">
+                        {% for error in form.non_field_errors %}
+                            <p class="m-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-end gap-3 pt-3 border-top" style="border-color: var(--eco-sage-border) !important;">
+                        <a href="/sales/" class="btn btn-secondary-custom">Cancel</a>
+                        <button type="submit" class="btn btn-primary-custom px-4" id="submitSaleBtn">
+                            <i class="bi bi-check-circle-fill"></i> Complete Sale
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const qtyInput = document.querySelector('input[name="quantity_sold"]');
+    const priceInput = document.querySelector('input[name="sale_price"]');
+    const liveTotalDisplay = document.getElementById('liveTotalDisplay');
+
+    function updateLiveTotal() {
+        const qty = parseFloat(qtyInput ? qtyInput.value : 0) || 0;
+        const price = parseFloat(priceInput ? priceInput.value : 0) || 0;
+        const total = qty * price;
+        liveTotalDisplay.innerText = `Rs ${total.toFixed(2)}`;
+    }
+
+    function adjustQty(amount) {
+        if (qtyInput) {
+            let current = parseInt(qtyInput.value) || 0;
+            current = Math.max(1, current + amount);
+            qtyInput.value = current;
+            updateLiveTotal();
+        }
+    }
+
+    if (qtyInput) qtyInput.addEventListener('input', updateLiveTotal);
+    if (priceInput) priceInput.addEventListener('input', updateLiveTotal);
+    updateLiveTotal();
+
+    document.getElementById('saleForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitSaleBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Processing...`;
+    });
+</script>
 {% endblock %}

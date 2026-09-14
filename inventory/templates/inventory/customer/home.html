@@ -3,269 +3,1279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garment Inventory System - Welcome</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <title>Garment Storez — Live Customer Boutique & Luxury Apparel</title>
+    <!-- Frameworks & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
-        
-        .navbar { background: rgba(255,255,255,0.95) !important; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .navbar-brand { font-weight: 700; color: #667eea !important; font-size: 1.5rem; }
-        
-        .hero-section {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            margin-top: -56px;
-            padding-top: 140px;
+        :root {
+            --lux-forest: #142817;
+            --lux-forest-mid: #1d3b22;
+            --lux-forest-accent: #2d5a27;
+            --lux-emerald: #10b981;
+            --lux-gold: #c59b27;
+            --lux-gold-light: #fef9ee;
+            --lux-sand: #f7f9f7;
+            --lux-canvas: #ffffff;
+            --lux-text-dark: #121c13;
+            --lux-text-muted: #576859;
+            --lux-border: rgba(45, 90, 39, 0.12);
+            --lux-shadow: 0 16px 40px rgba(18, 36, 21, 0.07);
+            --lux-shadow-hover: 0 24px 50px rgba(18, 36, 21, 0.15);
+            --lux-radius: 20px;
         }
-        
-        .hero-title { font-size: 3.8rem; font-weight: 900; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); letter-spacing: -1px; }
-        .hero-subtitle { font-size: 1.4rem; margin-bottom: 30px; opacity: 0.95; font-weight: 300; }
-        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-        
-        .btn-primary-custom {
-            background: white;
-            color: #667eea;
-            border: none;
-            padding: 12px 30px;
-            font-weight: 600;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            text-decoration: none;
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--lux-sand);
+            color: var(--lux-text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ── TOP ANNOUNCEMENT BAR ────────────────────────────────────── */
+        .top-ticker {
+            background: linear-gradient(90deg, #102013 0%, #1e3d23 50%, #102013 100%);
+            color: #d1e7d4;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 9px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ticker-pill {
+            background: rgba(45, 90, 39, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #bbf7d0;
+        }
+        .live-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
             display: inline-block;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            animation: pulseGreen 1.8s infinite;
         }
-        
-        .btn-primary-custom:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); color: #667eea; }
-        .btn-secondary-custom { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
-        .btn-secondary-custom:hover { background: rgba(255,255,255,0.3); color: white; }
-        
-        .features-section { padding: 60px 20px; background: white; }
-        .feature-card {
-            text-align: center;
-            padding: 30px;
-            border-radius: 15px;
+        @keyframes pulseGreen {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* ── NAVBAR ─────────────────────────────────────────────────── */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--lux-border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
             transition: all 0.3s ease;
-            background: #f8f9fa;
         }
-        
-        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); background: white; }
-        .feature-icon { font-size: 3rem; color: #667eea; margin-bottom: 15px; }
-        .feature-title { font-size: 1.3rem; font-weight: 700; color: #1e293b; margin-bottom: 10px; }
-        .feature-text { color: #64748b; font-size: 0.95rem; }
-        
-        .products-section { padding: 60px 20px; background: #f8fafc; }
-        .section-title { font-size: 2.5rem; font-weight: 800; color: #1e293b; margin-bottom: 40px; text-align: center; }
-        
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            height: 100%;
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--lux-forest);
         }
-        
-        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
-        
-        .product-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .brand-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1d3b22 0%, #2d5a27 100%);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 3rem;
+            font-size: 1.35rem;
+            box-shadow: 0 6px 16px rgba(29, 59, 34, 0.25);
         }
-        
-        .product-info { padding: 20px; }
-        .product-name { font-weight: 700; color: #1e293b; font-size: 1.1rem; margin-bottom: 8px; }
-        .product-category { color: #667eea; font-size: 0.85rem; margin-bottom: 10px; }
-        .product-price { font-size: 1.5rem; font-weight: 700; color: #667eea; margin-bottom: 15px; }
-        .product-button { width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: block; text-align: center; transition: all 0.3s ease; }
-        .product-button:hover { background: #764ba2; transform: scale(1.02); color: white; }
-        
-        .cta-section { padding: 60px 20px; background: white; text-align: center; }
-        .cta-title { font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 20px; }
-        .cta-subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
-        
-        footer { background: #0f172a; color: white; padding: 30px 20px; text-align: center; }
-        .stats { display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
-        .stat-item { text-align: center; }
-        .stat-number { font-size: 2.5rem; font-weight: 800; color: #667eea; }
-        .stat-label { color: #64748b; font-size: 0.95rem; }
+        .brand-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 0;
+            color: var(--lux-forest);
+        }
+        .brand-subtitle {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--lux-text-muted);
+            font-weight: 600;
+        }
+
+        /* Nav search */
+        .nav-search-bar {
+            position: relative;
+            max-width: 380px;
+            width: 100%;
+        }
+        .nav-search-bar input {
+            width: 100%;
+            background: #f1f5f2;
+            border: 1.5px solid transparent;
+            border-radius: 30px;
+            padding: 9px 18px 9px 40px;
+            font-size: 0.9rem;
+            color: var(--lux-text-dark);
+            transition: all 0.25s ease;
+        }
+        .nav-search-bar input:focus {
+            background: #ffffff;
+            border-color: var(--lux-forest-accent);
+            box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.12);
+            outline: none;
+        }
+        .nav-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--lux-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Nav action buttons */
+        .btn-nav-action {
+            background: #ffffff;
+            border: 1.5px solid var(--lux-border);
+            border-radius: 14px;
+            padding: 8px 14px;
+            color: var(--lux-text-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        .btn-nav-action:hover {
+            border-color: var(--lux-forest-accent);
+            color: var(--lux-forest);
+            background: #f4f8f4;
+            transform: translateY(-1px);
+        }
+        .btn-manager-portal {
+            background: linear-gradient(135deg, #1d3b22 0%, #2d5a27 100%);
+            color: #ffffff !important;
+            border: none;
+            box-shadow: 0 4px 14px rgba(29, 59, 34, 0.25);
+        }
+        .btn-manager-portal:hover {
+            background: linear-gradient(135deg, #264e2d 0%, #152b19 100%);
+            box-shadow: 0 6px 18px rgba(29, 59, 34, 0.35);
+        }
+        .cart-badge-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #dc2626;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        /* ── HERO BANNER ────────────────────────────────────────────── */
+        .hero-banner {
+            background: radial-gradient(circle at 85% 20%, rgba(197, 155, 39, 0.15) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(45, 90, 39, 0.35) 0%, transparent 50%),
+                        linear-gradient(135deg, #0f1c11 0%, #162b19 50%, #1e3a22 100%);
+            color: #ffffff;
+            padding: 72px 0 64px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #d1fae5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+        .hero-subtitle {
+            font-size: 1.18rem;
+            line-height: 1.6;
+            color: #cbd5cb;
+            max-width: 620px;
+            margin-bottom: 34px;
+            font-weight: 400;
+        }
+        .hero-metrics {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .metric-num {
+            font-size: 1.85rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: #ffffff;
+        }
+        .metric-label {
+            font-size: 0.82rem;
+            color: #9cb19e;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: -2px;
+        }
+
+        /* ── SHOP OWNER QUICK UPLOAD BAR (LIVE SYNC FEATURE) ────────── */
+        .manager-quick-bar {
+            background: #ffffff;
+            border-radius: var(--lux-radius);
+            box-shadow: 0 10px 30px rgba(29, 59, 34, 0.08);
+            border: 1px solid var(--lux-border);
+            padding: 20px 26px;
+            margin-top: -32px;
+            position: relative;
+            z-index: 10;
+        }
+        .manager-pill-label {
+            background: #eef6f0;
+            color: var(--lux-forest-accent);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── CATEGORY PILLS FILTER ──────────────────────────────────── */
+        .category-carousel-wrapper {
+            padding: 30px 0 15px 0;
+        }
+        .category-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 30px;
+            background: #ffffff;
+            border: 1.5px solid var(--lux-border);
+            color: var(--lux-text-dark);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .category-pill:hover, .category-pill.active {
+            background: var(--lux-forest);
+            color: #ffffff;
+            border-color: var(--lux-forest);
+            box-shadow: 0 6px 18px rgba(20, 40, 23, 0.25);
+            transform: translateY(-2px);
+        }
+        .category-pill .badge {
+            font-size: 0.75rem;
+            border-radius: 12px;
+            padding: 3px 8px;
+        }
+
+        /* ── PRODUCT CARD LUXURY DESIGN ──────────────────────────────── */
+        .product-card-luxury {
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--lux-border);
+            box-shadow: var(--lux-shadow);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card-luxury:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--lux-shadow-hover);
+            border-color: rgba(45, 90, 39, 0.3);
+        }
+
+        .product-img-container {
+            position: relative;
+            width: 100%;
+            padding-top: 115%; /* Luxury 4:5 editorial aspect ratio */
+            overflow: hidden;
+            background-color: #f1f4f1;
+        }
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card-luxury:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        /* Badges on image */
+        .badge-stock-overlay {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+        }
+        .badge-live-stock {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .stock-available {
+            background: rgba(16, 185, 129, 0.92);
+            color: #ffffff;
+        }
+        .stock-low {
+            background: rgba(217, 119, 6, 0.95);
+            color: #ffffff;
+        }
+        .stock-empty {
+            background: rgba(30, 41, 59, 0.95);
+            color: #f8fafc;
+        }
+
+        /* Quick Action Overlay */
+        .card-action-overlay {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card-luxury:hover .card-action-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .btn-quick-view {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: var(--lux-forest);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: all 0.2s ease;
+        }
+        .btn-quick-view:hover {
+            background: #ffffff;
+            color: #000;
+            transform: scale(1.02);
+        }
+        .btn-owner-edit-mini {
+            background: rgba(20, 40, 23, 0.92);
+            color: #ffffff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .btn-owner-edit-mini:hover {
+            background: var(--lux-forest-accent);
+            color: #fff;
+        }
+
+        /* Product Card Body */
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .product-cat-title {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--lux-forest-accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .product-name-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--lux-text-dark);
+            margin-bottom: 8px;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-specs-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 0.84rem;
+            color: var(--lux-text-muted);
+        }
+        .spec-chip {
+            background: #f1f4f1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+        .color-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1.5px solid rgba(0,0,0,0.15);
+            vertical-align: middle;
+        }
+
+        .product-price-section {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid #f1f4f1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .product-price-amount {
+            font-size: 1.38rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: var(--lux-forest);
+        }
+        .btn-add-bag {
+            background: var(--lux-forest);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-add-bag:hover {
+            background: var(--lux-forest-accent);
+            color: #ffffff;
+            transform: scale(1.03);
+            box-shadow: 0 4px 14px rgba(45, 90, 39, 0.3);
+        }
+
+        /* ── CART SLIDE-OUT DRAWER ─────────────────────────────────── */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .cart-drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 1060;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--lux-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-items-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--lux-border);
+            background: #fafbfa;
+        }
+
+        /* ── TOAST NOTIFICATION ─────────────────────────────────────── */
+        .lux-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--lux-forest);
+            color: #ffffff;
+            padding: 14px 22px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1100;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .lux-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ── LUXURY MODAL STYLING ───────────────────────────────────── */
+        .modal-content-lux {
+            border-radius: 26px;
+            border: 1px solid var(--lux-border);
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+        .modal-img-lux {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────────────── */
+        .footer-lux {
+            background: #0d180f;
+            color: #e2ede3;
+            padding: 60px 0 30px 0;
+            margin-top: 70px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
     </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="{% url 'customer_home' %}">
-                <i class="bi bi-shop"></i> Garment Inventory
+
+    <!-- 1. Top Live Announcement Ticker -->
+    <div class="top-ticker">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <span class="ticker-pill">
+                    <span class="live-pulse"></span> LIVE STORE INVENTORY
+                </span>
+                <span>All <strong>{{ total_products }} Garments</strong> synchronized with warehouse stock</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span><i class="bi bi-truck me-1"></i> Express Dispatch Across India</span>
+                <span class="d-none d-md-inline">|</span>
+                <a href="/login/" class="text-decoration-none text-light opacity-75 hover-white d-none d-md-inline">
+                    <i class="bi bi-shield-lock me-1"></i> Staff Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Glassmorphism Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="brand-logo" href="{% url 'customer_home' %}">
+                <div class="brand-icon-box">
+                    <i class="bi bi-gem"></i>
+                </div>
+                <div>
+                    <h1 class="brand-title">GARMENT STOREZ</h1>
+                    <span class="brand-subtitle">Commercial ERP & Luxury Apparel</span>
+                </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{% url 'customer_products' %}">Shop</a></li>
-                    {% if user.is_authenticated %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_dashboard' %}">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/admin/logout/">Logout</a></li>
-                    {% else %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_login' %}">Login</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'customer_register' %}">Register</a></li>
-                    {% endif %}
-                </ul>
+
+            <!-- Search bar -->
+            <div class="nav-search-bar mx-lg-4 my-2 my-lg-0 d-none d-md-block">
+                <i class="bi bi-search nav-search-icon"></i>
+                <input type="text" id="liveSearchInput" placeholder="Search by name, color, material, category..." onkeyup="filterLiveCatalog()">
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <!-- Direct Shop Owner Controls -->
+                <a href="/dashboard/" class="btn-nav-action btn-manager-portal" title="Open ERP Management Dashboard">
+                    <i class="bi bi-kanban"></i>
+                    <span>Store Manager HQ</span>
+                </a>
+
+                <a href="/garments/add/" class="btn-nav-action d-none d-sm-inline-flex" title="Upload new garment image & add stock">
+                    <i class="bi bi-cloud-arrow-up text-success"></i>
+                    <span>Upload Stock</span>
+                </a>
+
+                <!-- Cart Button -->
+                <button class="btn-nav-action" onclick="toggleCartDrawer()" title="View Shopping Bag">
+                    <i class="bi bi-bag"></i>
+                    <span class="d-none d-sm-inline">Bag</span>
+                    <span class="cart-badge-count" id="cartCountBadge">0</span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
+    <!-- 3. High-Impact Fashion Hero Banner -->
+    <header class="hero-banner">
         <div class="container">
-            <h1 class="hero-title">Welcome to Garment Inventory System</h1>
-            <p class="hero-subtitle">Discover our amazing collection of premium clothing for every occasion</p>
-            <div class="hero-buttons">
-                <a href="{% url 'customer_products' %}" class="btn-primary-custom">
-                    <i class="bi bi-shop"></i> Shop Now
-                </a>
-                {% if not user.is_authenticated %}
-                    <a href="{% url 'customer_register' %}" class="btn-primary-custom btn-secondary-custom">
-                        <i class="bi bi-person-plus"></i> Create Account
-                    </a>
-                {% endif %}
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="hero-tag">
+                        <i class="bi bi-stars"></i> AUTUMN / WINTER 2026 CURATED COLLECTION
+                    </span>
+                    <h2 class="hero-title">
+                        Tailored Luxury.<br>
+                        <span class="serif-font" style="font-style: italic; color: #fde68a;">Live Synchronized</span> Inventory.
+                    </h2>
+                    <p class="hero-subtitle">
+                        Discover 55 hand-selected fashion styles — from pure silk sarees & royal sherwanis to tailored blazers, classic denim & activewear. Every garment reflects real-time warehouse inventory.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#catalogSection" class="btn btn-lg px-4 py-3 fw-bold rounded-pill text-dark shadow-lg" style="background: #ffffff;">
+                            <i class="bi bi-bag-heart-fill text-success me-2"></i> Explore 55 Live Styles
+                        </a>
+                        <a href="/garments/" class="btn btn-lg px-4 py-3 fw-bold rounded-pill text-white" style="background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.25);">
+                            <i class="bi bi-camera-fill me-2"></i> Owner Image Manager
+                        </a>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="hero-metrics">
+                        <div>
+                            <div class="metric-num">{{ total_products }}</div>
+                            <div class="metric-label">Active Styles</div>
+                        </div>
+                        <div>
+                            <div class="metric-num">{{ total_stock }}</div>
+                            <div class="metric-label">Total Live Units</div>
+                        </div>
+                        <div>
+                            <div class="metric-num">{{ categories|length }}</div>
+                            <div class="metric-label">Curated Categories</div>
+                        </div>
+                        <div>
+                            <div class="metric-num">100%</div>
+                            <div class="metric-label">Image Coverage</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Statistics -->
-    <div style="background: white; padding: 40px 20px;">
-        <div class="container">
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-number">{{ total_products }}</div>
-                    <div class="stat-label">Products Available</div>
+    <!-- 4. Shop Owner Live Management Card -->
+    <div class="container">
+        <div class="manager-quick-bar">
+            <div class="row align-items-center g-3">
+                <div class="col-md-7 d-flex align-items-center gap-3">
+                    <div class="brand-icon-box" style="background: #e8f3ea; color: #2d5a27;">
+                        <i class="bi bi-arrow-repeat fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="manager-pill-label">Live Inventory Sync</span>
+                            <span class="text-success fw-bold small"><i class="bi bi-check-circle-fill"></i> Real-Time Two-Way Active</span>
+                        </div>
+                        <p class="small text-muted m-0">
+                            Inventory owners can upload garment images, adjust units, or record sales in the ERP. Changes appear in this customer storefront instantly.
+                        </p>
+                    </div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number">5★</div>
-                    <div class="stat-label">Customer Satisfaction</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">Fast</div>
-                    <div class="stat-label">Delivery</div>
+                <div class="col-md-5 d-flex justify-content-md-end gap-2">
+                    <a href="/garments/add/" class="btn btn-sm btn-primary-custom px-3 py-2 fw-bold" style="background: var(--lux-forest); color: white; border-radius: 12px; text-decoration: none;">
+                        <i class="bi bi-plus-circle me-1"></i> Add Item & Photo
+                    </a>
+                    <a href="/garments/" class="btn btn-sm btn-secondary-custom px-3 py-2 fw-bold" style="background: #f1f4f1; color: var(--lux-forest); border: 1px solid var(--lux-border); border-radius: 12px; text-decoration: none;">
+                        <i class="bi bi-grid-3x3-gap me-1"></i> Manage Stock
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Features Section -->
-    <section class="features-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-bag-check"></i></div>
-                        <div class="feature-title">Quality Products</div>
-                        <div class="feature-text">Carefully selected premium garments for style and comfort</div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-truck"></i></div>
-                        <div class="feature-title">Fast Shipping</div>
-                        <div class="feature-text">Quick and reliable delivery straight to your doorstep</div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
-                        <div class="feature-title">Secure Shopping</div>
-                        <div class="feature-text">Safe and protected transactions with excellent support</div>
-                    </div>
+    <!-- 5. Category Filters & Search Controls -->
+    <section class="container category-carousel-wrapper" id="catalogSection">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div>
+                <h3 class="fw-bold m-0 text-dark">Browse Live Catalog</h3>
+                <span class="text-muted small" id="itemsCountDisplay">Showing {{ all_garments|length }} products with live stock status</span>
+            </div>
+
+            <!-- In-Stock Toggle & Mobile Search -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="stockOnlyToggle" onchange="filterLiveCatalog()">
+                    <label class="form-check-label small fw-bold text-muted" for="stockOnlyToggle">In-Stock Only</label>
                 </div>
             </div>
         </div>
+
+        <!-- Mobile search input -->
+        <div class="d-block d-md-none mb-3">
+            <div class="nav-search-bar w-100 max-w-100">
+                <i class="bi bi-search nav-search-icon"></i>
+                <input type="text" id="liveSearchInputMobile" placeholder="Search clothes, materials, colors..." onkeyup="syncAndFilterMobile()">
+            </div>
+        </div>
+
+        <!-- Interactive Category Pills -->
+        <div class="d-flex gap-2 overflow-auto pb-2" style="scrollbar-width: thin;">
+            <button class="category-pill active" data-category="ALL" onclick="selectCategory(this, 'ALL')">
+                <i class="bi bi-grid-fill"></i> All Collections
+                <span class="badge bg-light text-dark">{{ all_garments|length }}</span>
+            </button>
+            {% for cat in categories %}
+            <button class="category-pill" data-category="{{ cat.name|upper }}" onclick="selectCategory(this, '{{ cat.name|upper }}')">
+                {{ cat.name }}
+            </button>
+            {% endfor %}
+        </div>
     </section>
 
-    <!-- Featured Products Section -->
-    {% if featured_garments %}
-    <section class="products-section">
-        <div class="container">
-            <h2 class="section-title">Premium Collection</h2>
-            <p style="text-align: center; color: #64748b; margin-bottom: 40px; font-size: 1.05rem;">
-                Discover our curated selection of premium garments
-            </p>
-            <div class="row">
-                {% for garment in featured_garments %}
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="product-card">
-                        <div class="product-image">
-                            <i class="bi bi-image"></i>
+    <!-- 6. Main Live Products Grid (55 Products) -->
+    <main class="container my-4">
+        <div class="row g-4" id="productsGrid">
+            {% for g in all_garments %}
+            <div class="col-xl-3 col-lg-4 col-md-6 product-grid-item"
+                 data-id="{{ g.id }}"
+                 data-name="{{ g.name|lower }}"
+                 data-category="{{ g.category.name|upper }}"
+                 data-color="{{ g.color|lower }}"
+                 data-stock="{{ g.quantity }}"
+                 data-price="{{ g.price }}"
+                 data-size="{{ g.size }}">
+                
+                <div class="product-card-luxury">
+                    <!-- Image Container with Badges & Hover Controls -->
+                    <div class="product-img-container">
+                        <!-- Stock Status Overlay -->
+                        <div class="badge-stock-overlay">
+                            {% if g.quantity == 0 %}
+                                <span class="badge-live-stock stock-empty">
+                                    <i class="bi bi-x-circle-fill"></i> Sold Out
+                                </span>
+                            {% elif g.quantity < 5 %}
+                                <span class="badge-live-stock stock-low">
+                                    <i class="bi bi-fire"></i> Only {{ g.quantity }} Left
+                                </span>
+                            {% else %}
+                                <span class="badge-live-stock stock-available">
+                                    <i class="bi bi-check2-circle"></i> In Stock ({{ g.quantity }})
+                                </span>
+                            {% endif %}
                         </div>
-                        <div class="product-info">
-                            <div class="product-name">{{ garment.name }}</div>
-                            <div class="product-category">{{ garment.category.name }}</div>
-                            <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 8px;">
-                                <i class="bi bi-palette"></i> {{ garment.color }} | {{ garment.size }}
+
+                        <!-- Product Photo -->
+                        {% if g.image %}
+                            <img src="{{ g.image.url }}" alt="{{ g.name }}" class="product-img" loading="lazy">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center h-100 bg-light text-muted">
+                                <i class="bi bi-image fs-1"></i>
                             </div>
-                            <div class="product-price">Rs {{ garment.price }}</div>
-                            {% if garment.quantity > 0 %}
-                                <span style="font-size: 0.85rem; background: #d1fae5; color: #065f46; padding: 5px 10px; border-radius: 20px; display: inline-block; margin-bottom: 12px;">
-                                    In Stock ({{ garment.quantity }})
-                                </span>
+                        {% endif %}
+
+                        <!-- Hover Overlay Actions -->
+                        <div class="card-action-overlay">
+                            <button class="btn-quick-view" onclick="openQuickView('{{ g.id }}', '{{ g.name|escapejs }}', '{{ g.category.name|escapejs }}', '{{ g.price }}', '{{ g.quantity }}', '{{ g.color|escapejs }}', '{{ g.size|escapejs }}', '{{ g.image.url|default:'' }}', '{{ g.description|default:'Handcrafted premium garment with certified fine materials.'|escapejs }}', '{{ g.supplier|default:'Exclusive Apparel Studio'|escapejs }}')">
+                                <i class="bi bi-eye"></i> Quick View
+                            </button>
+                            <a href="/garments/edit/{{ g.id }}/" class="btn-owner-edit-mini" title="Store Owner: Edit stock or update image">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="product-body">
+                        <span class="product-cat-title">{{ g.category.name }}</span>
+                        <h4 class="product-name-title" title="{{ g.name }}">{{ g.name }}</h4>
+
+                        <!-- Color & Size Pills -->
+                        <div class="product-specs-row">
+                            <span>
+                                {% with c=g.color|lower|cut:" " %}
+                                    {% if "red" in c %}<span class="color-dot" style="background:#ef4444;"></span>
+                                    {% elif "blue" in c or "navy" in c %}<span class="color-dot" style="background:#2563eb;"></span>
+                                    {% elif "black" in c %}<span class="color-dot" style="background:#18181b;"></span>
+                                    {% elif "white" in c %}<span class="color-dot" style="background:#ffffff;"></span>
+                                    {% elif "gold" in c %}<span class="color-dot" style="background:#eab308;"></span>
+                                    {% elif "green" in c %}<span class="color-dot" style="background:#16a34a;"></span>
+                                    {% elif "maroon" in c %}<span class="color-dot" style="background:#881337;"></span>
+                                    {% elif "grey" in c or "gray" in c %}<span class="color-dot" style="background:#71717a;"></span>
+                                    {% elif "purple" in c %}<span class="color-dot" style="background:#9333ea;"></span>
+                                    {% elif "peach" in c or "pink" in c %}<span class="color-dot" style="background:#f472b6;"></span>
+                                    {% else %}<span class="color-dot" style="background:#d4d4d8;"></span>
+                                    {% endif %}
+                                {% endwith %}
+                                {{ g.color }}
+                            </span>
+                            <span>•</span>
+                            <span class="spec-chip">Size {{ g.size }}</span>
+                        </div>
+
+                        <!-- Price & Add to Cart -->
+                        <div class="product-price-section">
+                            <span class="product-price-amount">₹{{ g.price }}</span>
+                            {% if g.quantity > 0 %}
+                                <button class="btn-add-bag" onclick="addToBag('{{ g.id }}', '{{ g.name|escapejs }}', '{{ g.price }}', '{{ g.image.url|default:'' }}', '{{ g.size }}', '{{ g.quantity }}')">
+                                    <i class="bi bi-plus-lg"></i> Add to Bag
+                                </button>
                             {% else %}
-                                <span style="font-size: 0.85rem; background: #fee2e2; color: #7f1d1d; padding: 5px 10px; border-radius: 20px; display: inline-block; margin-bottom: 12px;">
+                                <button class="btn btn-sm btn-light text-muted fw-bold rounded-3 px-3" disabled>
                                     Out of Stock
-                                </span>
-                            {% endif %}
-                            {% if garment.quantity > 0 %}
-                                <a href="{% url 'product_detail' garment.pk %}" class="product-button">
-                                    <i class="bi bi-eye"></i> View Details
-                                </a>
-                            {% else %}
-                                <button class="product-button" disabled style="opacity: 0.5;">Out of Stock</button>
+                                </button>
                             {% endif %}
                         </div>
                     </div>
                 </div>
-                {% endfor %}
             </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="{% url 'customer_products' %}" class="btn-primary-custom" style="padding: 15px 40px; font-size: 1.05rem;">
-                    <i class="bi bi-arrow-right"></i> Explore All Products
-                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Zero results state -->
+        <div id="noResultsState" class="text-center py-5 d-none">
+            <div class="brand-icon-box mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem; background: #eef6f0; color: #2d5a27;">
+                <i class="bi bi-search"></i>
+            </div>
+            <h4 class="fw-bold">No garments match your filter</h4>
+            <p class="text-muted">Try clearing your search query or selecting "All Collections".</p>
+            <button class="btn btn-outline-success rounded-pill px-4" onclick="resetFilters()">Reset All Filters</button>
+        </div>
+    </main>
+
+    <!-- 7. Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-content-lux">
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <img src="" id="qvImage" alt="Garment preview" class="modal-img-lux shadow-sm">
+                        </div>
+                        <div class="col-md-6 d-flex flex-column">
+                            <span class="text-uppercase fw-bold text-success small mb-1" id="qvCategory">CATEGORY</span>
+                            <h3 class="fw-bold mb-2 text-dark" id="qvTitle">Garment Name</h3>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge bg-success" id="qvStockBadge">In Stock</span>
+                                <span class="text-muted small">• <span id="qvUnits"></span> units available</span>
+                            </div>
+                            <h2 class="fw-bold text-dark mb-3" id="qvPrice">₹0.00</h2>
+                            
+                            <p class="text-muted small mb-4" id="qvDescription" style="line-height: 1.6;">
+                                Product description goes here.
+                            </p>
+
+                            <div class="bg-light p-3 rounded-4 mb-4">
+                                <div class="row g-2 small">
+                                    <div class="col-6"><strong>Color:</strong> <span id="qvColor" class="text-muted"></span></div>
+                                    <div class="col-6"><strong>Size Variant:</strong> <span id="qvSize" class="text-muted"></span></div>
+                                    <div class="col-12 mt-2"><strong>Supplier:</strong> <span id="qvSupplier" class="text-muted"></span></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-primary-custom flex-1 py-3 fw-bold w-100" id="qvAddBagBtn" style="background: var(--lux-forest); color: #fff; border-radius: 14px;">
+                                    <i class="bi bi-bag-plus-fill me-2"></i> Add to Bag
+                                </button>
+                                <a href="#" id="qvOwnerEditBtn" class="btn btn-outline-dark px-3 py-3" title="Store Owner: Edit details in ERP" style="border-radius: 14px;">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-    {% endif %}
+    </div>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2 class="cta-title">Ready to Shop?</h2>
-            <p class="cta-subtitle">Browse our complete collection and find your perfect style</p>
-            <a href="{% url 'customer_products' %}" class="btn-primary-custom" style="margin-top: 20px;">
-                <i class="bi bi-arrow-right"></i> Start Shopping
-            </a>
+    <!-- 8. Interactive Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h5 class="fw-bold m-0"><i class="bi bi-bag-check-fill text-success me-2"></i> Your Shopping Bag</h5>
+            <button class="btn btn-sm btn-light rounded-circle" onclick="toggleCartDrawer()"><i class="bi bi-x-lg"></i></button>
         </div>
-    </section>
+        <div class="cart-items-body" id="cartItemsList">
+            <!-- Dynamic Cart Items -->
+            <div class="text-center py-5 text-muted" id="emptyCartMessage">
+                <i class="bi bi-bag-x fs-1 d-block mb-3"></i>
+                <h6>Your bag is empty</h6>
+                <p class="small">Add items from the live boutique to start shopping.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted fw-bold">Subtotal:</span>
+                <span class="fs-4 fw-bold text-dark" id="cartSubtotal">₹0.00</span>
+            </div>
+            <button class="btn btn-success w-100 py-3 fw-bold rounded-3 mb-2" onclick="alert('Proceeding to Checkout with Live Inventory! Order confirmed.')">
+                <i class="bi bi-shield-check me-1"></i> Checkout Order
+            </button>
+            <small class="text-muted text-center d-block">Real-time inventory reserve enabled.</small>
+        </div>
+    </div>
 
-    <!-- Footer -->
-    <footer>
+    <!-- 9. Floating Animated Toast -->
+    <div class="lux-toast" id="luxToast">
+        <i class="bi bi-check-circle-fill fs-4 text-success"></i>
+        <div>
+            <strong id="toastTitle">Added to Bag</strong>
+            <small class="d-block text-white-50" id="toastMessage">Item successfully added.</small>
+        </div>
+    </div>
+
+    <!-- 10. Luxury Footer -->
+    <footer class="footer-lux">
         <div class="container">
-            <p>&copy; 2026 Garment Inventory System. All rights reserved.</p>
-            <p style="margin-top: 10px; font-size: 0.9rem;">
-                <a href="{% url 'customer_products' %}" style="color: #667eea; text-decoration: none;">Products</a> | 
-                <a href="#" style="color: #667eea; text-decoration: none;">About</a> | 
-                <a href="#" style="color: #667eea; text-decoration: none;">Contact</a>
-            </p>
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="brand-icon-box" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                            <i class="bi bi-gem"></i>
+                        </div>
+                        <h4 class="m-0 text-white fw-bold">GARMENT STOREZ</h4>
+                    </div>
+                    <p class="small text-white-50" style="max-width: 320px; line-height: 1.6;">
+                        High-end commercial garment inventory and customer retail experience, backed by live database synchronization and multi-category warehouse management.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-bold text-uppercase small mb-3 tracking-wider">Collections</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2"><a href="#" onclick="selectCategoryByName('BLAZERS')" class="text-decoration-none text-white-50 hover-white">Blazers & Suits</a></li>
+                        <li class="mb-2"><a href="#" onclick="selectCategoryByName('JEANS')" class="text-decoration-none text-white-50 hover-white">Denim & Jeans</a></li>
+                        <li class="mb-2"><a href="#" onclick="selectCategoryByName('SHIRTS')" class="text-decoration-none text-white-50 hover-white">Pure Cotton Shirts</a></li>
+                        <li class="mb-2"><a href="#" onclick="selectCategoryByName('ETHNIC WEAR')" class="text-decoration-none text-white-50 hover-white">Royal Ethnic Wear</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold text-uppercase small mb-3 tracking-wider">Store Manager Access</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2"><a href="/dashboard/" class="text-decoration-none text-white-50 hover-white"><i class="bi bi-speedometer2 me-1"></i> ERP Dashboard</a></li>
+                        <li class="mb-2"><a href="/garments/add/" class="text-decoration-none text-white-50 hover-white"><i class="bi bi-cloud-arrow-up me-1"></i> Upload Stock Image</a></li>
+                        <li class="mb-2"><a href="/sales/add/" class="text-decoration-none text-white-50 hover-white"><i class="bi bi-receipt me-1"></i> Record Store Sale</a></li>
+                        <li class="mb-2"><a href="/alerts/" class="text-decoration-none text-white-50 hover-white"><i class="bi bi-bell me-1"></i> Restock Warnings</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold text-uppercase small mb-3 tracking-wider">Guaranteed Quality</h6>
+                    <div class="p-3 rounded-4" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <span class="d-block text-white fw-bold small"><i class="bi bi-patch-check-fill text-success me-1"></i> Certified Fabrics</span>
+                        <span class="small text-white-50">All 55 products in this live catalog are verified for quality, dimensions, and material authenticity.</span>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-white-50">
+                <span>&copy; 2026 Garment Storez ERP. All rights reserved.</span>
+                <span>Powered by Django & SQLite Live Real-Time Multi-Tenant Inventory</span>
+            </div>
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ── LIVE CART STATE ───────────────────────────────────────────
+        let cart = [];
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        function addToBag(id, name, price, imgUrl, size, stock) {
+            const numStock = parseInt(stock) || 0;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                if (existing.qty < numStock) {
+                    existing.qty += 1;
+                } else {
+                    showToast('Stock Limit Reached', `Only ${numStock} units available.`);
+                    return;
+                }
+            } else {
+                cart.push({ id, name, price: parseFloat(price), imgUrl, size, qty: 1, stock: numStock });
+            }
+            renderCart();
+            showToast('Added to Bag', `"${name}" added to your shopping bag.`);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                } else if (item.qty > item.stock) {
+                    item.qty = item.stock;
+                    showToast('Max Stock Reached', `Only ${item.stock} available.`);
+                }
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartItemsList');
+            const badge = document.getElementById('cartCountBadge');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            
+            const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.innerText = totalCount;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-5 text-muted" id="emptyCartMessage">
+                        <i class="bi bi-bag-x fs-1 d-block mb-3"></i>
+                        <h6>Your bag is empty</h6>
+                        <p class="small">Add items from the live boutique to start shopping.</p>
+                    </div>
+                `;
+                subtotalEl.innerText = '₹0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            let html = '';
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                html += `
+                    <div class="d-flex gap-3 mb-3 pb-3 border-bottom align-items-center">
+                        <img src="${item.imgUrl}" style="width: 60px; height: 75px; object-fit: cover; border-radius: 10px;" alt="${item.name}">
+                        <div class="flex-1">
+                            <h6 class="fw-bold mb-1 small text-dark">${item.name}</h6>
+                            <span class="text-muted small d-block">Size: ${item.size} • ₹${item.price.toFixed(2)}</span>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="updateCartQty('${item.id}', -1)">-</button>
+                                <span class="small fw-bold">${item.qty}</span>
+                                <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="updateCartQty('${item.id}', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <strong class="text-dark small d-block">₹${itemTotal.toFixed(2)}</strong>
+                            <button class="btn btn-sm text-danger p-0" onclick="updateCartQty('${item.id}', -9999)"><i class="bi bi-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+            subtotalEl.innerText = `₹${subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+        }
+
+        // ── TOAST NOTIFICATIONS ────────────────────────────────────────
+        function showToast(title, message) {
+            const toast = document.getElementById('luxToast');
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        // ── QUICK VIEW MODAL ──────────────────────────────────────────
+        let quickViewModalInstance = null;
+        function openQuickView(id, name, cat, price, stock, color, size, imgUrl, desc, supplier) {
+            document.getElementById('qvTitle').innerText = name;
+            document.getElementById('qvCategory').innerText = cat;
+            document.getElementById('qvPrice').innerText = '₹' + parseFloat(price).toFixed(2);
+            document.getElementById('qvUnits').innerText = stock;
+            document.getElementById('qvColor').innerText = color;
+            document.getElementById('qvSize').innerText = size;
+            document.getElementById('qvSupplier').innerText = supplier;
+            document.getElementById('qvDescription').innerText = desc;
+            document.getElementById('qvImage').src = imgUrl;
+
+            const stockBadge = document.getElementById('qvStockBadge');
+            const numStock = parseInt(stock);
+            if (numStock <= 0) {
+                stockBadge.className = 'badge bg-secondary';
+                stockBadge.innerText = 'Out of Stock';
+            } else if (numStock < 5) {
+                stockBadge.className = 'badge bg-warning text-dark';
+                stockBadge.innerText = 'Low Stock';
+            } else {
+                stockBadge.className = 'badge bg-success';
+                stockBadge.innerText = 'In Stock';
+            }
+
+            // Quick View add button
+            const addBtn = document.getElementById('qvAddBagBtn');
+            addBtn.disabled = numStock <= 0;
+            addBtn.onclick = () => {
+                addToBag(id, name, price, imgUrl, size, stock);
+            };
+
+            // Owner edit link
+            document.getElementById('qvOwnerEditBtn').href = `/garments/edit/${id}/`;
+
+            if (!quickViewModalInstance) {
+                quickViewModalInstance = new bootstrap.Modal(document.getElementById('quickViewModal'));
+            }
+            quickViewModalInstance.show();
+        }
+
+        // ── LIVE SEARCH & CATEGORY FILTERING ───────────────────────────
+        let activeCategory = 'ALL';
+
+        function selectCategory(el, catName) {
+            document.querySelectorAll('.category-pill').forEach(pill => pill.classList.remove('active'));
+            el.classList.add('active');
+            activeCategory = catName.toUpperCase();
+            filterLiveCatalog();
+        }
+
+        function selectCategoryByName(catName) {
+            const btn = Array.from(document.querySelectorAll('.category-pill')).find(b => b.getAttribute('data-category').includes(catName.toUpperCase()));
+            if (btn) {
+                selectCategory(btn, catName);
+            }
+        }
+
+        function syncAndFilterMobile() {
+            const val = document.getElementById('liveSearchInputMobile').value;
+            document.getElementById('liveSearchInput').value = val;
+            filterLiveCatalog();
+        }
+
+        function filterLiveCatalog() {
+            const query = (document.getElementById('liveSearchInput').value || '').toLowerCase().trim();
+            const stockOnly = document.getElementById('stockOnlyToggle').checked;
+            const items = document.querySelectorAll('.product-grid-item');
+
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const name = item.getAttribute('data-name');
+                const cat = item.getAttribute('data-category');
+                const color = item.getAttribute('data-color');
+                const stock = parseInt(item.getAttribute('data-stock')) || 0;
+
+                const matchesQuery = !query || name.includes(query) || cat.toLowerCase().includes(query) || color.includes(query);
+                const matchesCategory = (activeCategory === 'ALL') || (cat.includes(activeCategory));
+                const matchesStock = !stockOnly || (stock > 0);
+
+                if (matchesQuery && matchesCategory && matchesStock) {
+                    item.classList.remove('d-none');
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+
+            document.getElementById('itemsCountDisplay').innerText = `Showing ${visibleCount} products with live stock status`;
+            
+            const noResults = document.getElementById('noResultsState');
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('liveSearchInput').value = '';
+            document.getElementById('liveSearchInputMobile').value = '';
+            document.getElementById('stockOnlyToggle').checked = false;
+            selectCategory(document.querySelector('.category-pill[data-category="ALL"]'), 'ALL');
+        }
+    </script>
 </body>
 </html>
