@@ -13,6 +13,16 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 from pathlib import Path
 import os
 
+# Compatibility fix for Python 3.12+ with Django 3.1 (distutils removed in 3.12)
+try:
+    import distutils
+except ImportError:
+    try:
+        import setuptools
+    except ImportError:
+        pass
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 

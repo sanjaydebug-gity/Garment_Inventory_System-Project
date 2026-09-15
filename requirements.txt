@@ -8,3 +8,5 @@ tzdata==2025.3
 Pillow
 pytest
 whitenoise==6.2.0
+setuptools
+

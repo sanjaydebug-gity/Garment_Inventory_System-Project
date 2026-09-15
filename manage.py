@@ -3,6 +3,16 @@
 import os
 import sys
 
+# Compatibility fix for Python 3.12+ with Django 3.1 (distutils removed in 3.12)
+try:
+    import distutils
+except ImportError:
+    try:
+        import setuptools
+    except ImportError:
+        pass
+
+
 
 def main():
     """Run administrative tasks."""
