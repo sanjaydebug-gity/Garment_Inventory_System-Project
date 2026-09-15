@@ -98,12 +98,28 @@ if MONGODB_URI:
         }
     }
 else:
+    # On Vercel / AWS Lambda, the root filesystem is read-only.
+    # SQLite must write to /tmp to allow sessions and database transactions.
+    if os.environ.get('VERCEL'):
+        import shutil
+        tmp_db = Path('/tmp') / 'db.sqlite3'
+        source_db = BASE_DIR / 'db.sqlite3'
+        if not tmp_db.exists() and source_db.exists():
+            try:
+                shutil.copyfile(source_db, tmp_db)
+            except Exception:
+                pass
+        db_path = tmp_db
+    else:
+        db_path = BASE_DIR / 'db.sqlite3'
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': str(db_path),
         }
     }
+
 
 
 # Password validation
