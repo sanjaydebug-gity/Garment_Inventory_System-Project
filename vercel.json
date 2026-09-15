@@ -1,22 +1,9 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "garment_web/wsgi.py",
-      "use": "@vercel/python",
-      "config": {
-        "maxLambdaSize": "50mb"
-      }
-    }
-  ],
   "buildCommand": "python manage.py collectstatic --noinput",
-  "routes": [
+  "rewrites": [
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "garment_web/wsgi.py"
+      "source": "/(.*)",
+      "destination": "garment_web/wsgi.py"
     }
   ]
 }
