@@ -1,9 +1,1 @@
-{
-  "buildCommand": "python manage.py collectstatic --noinput",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "garment_web/wsgi.py"
-    }
-  ]
-}
+{}
